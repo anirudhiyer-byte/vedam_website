@@ -756,7 +756,7 @@ export default function SeekYourSeniors() {
             whiteSpace: "nowrap",
           }}
         >
-          Seek Your Seniors - Class of 2029
+          Seek Your Seniors - Class of 2030
         </Box>
 
         {/* Mobile */}
@@ -769,7 +769,7 @@ export default function SeekYourSeniors() {
               WebkitTextFillColor: "transparent",
 
               backgroundClip: "text", lineHeight: 1.2,
-            }}>Class of 2029</Typography>
+            }}>Class of 2030</Typography>
             <Typography sx={{ fontFamily: "Inter, sans-serif", fontWeight: 500, fontSize: "16px", color: "#1E1E1E", mt: "4px" }}>
               From 19 Indian States
             </Typography>
@@ -813,7 +813,7 @@ export default function SeekYourSeniors() {
                 background: "linear-gradient(90deg,#6C10BC 0%,#FB7F05 100%)",
                 WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
                 backgroundClip: "text", lineHeight: 1.1,
-              }}>Class of 2029</Typography>
+              }}>Class of 2030</Typography>
               <Typography sx={{ fontFamily: "Inter, sans-serif", fontWeight: 500, fontSize: "22px", color: "#1E1E1E", mt: "6px" }}>
                 From 19 Indian States
               </Typography>
