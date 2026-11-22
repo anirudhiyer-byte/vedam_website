@@ -23,7 +23,14 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import TelegramIcon from "@mui/icons-material/Telegram";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import { keyframes } from "@mui/system";
 import { navLinks } from "@/constants/data";
+
+// Slow light "sheen" that sweeps across the glass bar.
+const navSheen = keyframes`
+  0%, 55% { left: -60%; }
+  80%, 100% { left: 130%; }
+`;
 import { TELEGRAM_COMMUNITY_URL } from "@/constants/links";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { usePathname } from "next/navigation";
@@ -134,25 +141,38 @@ export default function Navbar() {
       >
         <AppBar
           sx={{
-            boxShadow: "none",
             width: "100%",
             borderRadius: { xs: 0, sm: isScrolled ? 0 : "15px" },
-            borderBottom: isScrolled ? "none" : "1px solid #ccc",
-            position: { xs: "static", sm: "absolute" },
-            transition: "opacity 260ms ease, padding 260ms ease, border-radius 260ms ease, border-color 260ms ease, inset 260ms ease, background-color 300ms ease, backdrop-filter 300ms ease, box-shadow 300ms ease",
-
-            backgroundColor: isScrolled
-              ? "rgba(255, 255, 255, 0.70)"
-              : "rgba(255, 255, 255, 0.70)",
-            backdropFilter: isScrolled ? "blur(10px)" : "blur(10px)",
-            WebkitBackdropFilter: isScrolled ? "blur(10px)" : "blur(10px)",
+            position: { xs: "relative", sm: "absolute" },
+            overflow: "hidden",
+            transition: "padding 260ms ease, border-radius 260ms ease, border-color 260ms ease, inset 260ms ease, background 300ms ease, backdrop-filter 300ms ease, box-shadow 300ms ease",
+            // Premium frosted glass
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.60) 100%)",
+            backdropFilter: "blur(16px) saturate(160%)",
+            WebkitBackdropFilter: "blur(16px) saturate(160%)",
+            border: "1px solid rgba(255, 255, 255, 0.6)",
             borderBottom: isScrolled
-              ? "1px solid rgba(255, 255, 255, 1)"
-              : "1px solid #ccc",
+              ? "1px solid rgba(255, 255, 255, 0.7)"
+              : "1px solid rgba(255, 255, 255, 0.5)",
             boxShadow: isScrolled
-              ? "0px 4px 24px 0px rgba(0, 0, 0, 0.10)"
-              : "none",
-            opacity: { xs: 1, sm: isScrolled ? 1 : 1 },
+              ? "0px 8px 30px rgba(17, 24, 39, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9)"
+              : "0px 6px 24px rgba(17, 24, 39, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+            // Moving light sheen
+            "&::before": {
+              content: '""',
+              position: "absolute",
+              top: 0,
+              left: "-60%",
+              width: "40%",
+              height: "100%",
+              background:
+                "linear-gradient(105deg, transparent, rgba(255,255,255,0.45), transparent)",
+              transform: "skewX(-18deg)",
+              animation: `${navSheen} 7s ease-in-out infinite`,
+              pointerEvents: "none",
+              zIndex: 0,
+            },
             ...(isScrolled && { inset: { sm: 0 } }),
           }}
         >
@@ -162,6 +182,8 @@ export default function Navbar() {
               padding: "0 !important",
               boxSizing: "border-box",
               transition: "height 260ms ease",
+              position: "relative",
+              zIndex: 1,
             }}
           >
             <Box
@@ -434,24 +456,39 @@ export default function Navbar() {
                   <Button
                     color="inherit"
                     sx={{
+                      position: "relative",
+                      overflow: "hidden",
                       color: "#FFFFFF",
-                      fontWeight: 400,
+                      fontWeight: 600,
                       fontSize: "14px",
                       lineHeight: "100%",
                       letterSpacing: "-2%",
                       textTransform: "none",
                       whiteSpace: "nowrap",
-                      transition: "background-color 220ms ease, color 220ms ease",
-                      backgroundColor: "#6C10BC",
+                      transition: "transform 200ms ease, box-shadow 200ms ease, background 200ms ease",
+                      background: "linear-gradient(180deg, #8A30D8 0%, #6C10BC 100%)",
                       paddingX: "20px",
                       paddingY: "10px",
-                      borderRadius: "8px",
+                      borderRadius: "10px",
                       fontFamily: "Inter",
-                      "&:hover": activeStyle,
-                      ...(isActive(navLinks[navLinks.length - 1].path) && {
-                        ...activeStyle,
-                        backgroundColor: "transparent",
-                      }),
+                      boxShadow:
+                        "0 6px 18px rgba(108, 16, 188, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 6px rgba(0, 0, 0, 0.18)",
+                      // Top gloss highlight
+                      "&::after": {
+                        content: '""',
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: "10px",
+                        background:
+                          "linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 45%)",
+                        pointerEvents: "none",
+                      },
+                      "&:hover": {
+                        background: "linear-gradient(180deg, #9638E6 0%, #7714CC 100%)",
+                        transform: "translateY(-1px)",
+                        boxShadow:
+                          "0 8px 22px rgba(108, 16, 188, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 6px rgba(0, 0, 0, 0.2)",
+                      },
                     }}
                     target="_blank"
                     href={navLinks[navLinks.length - 1].path}
