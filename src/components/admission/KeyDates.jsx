@@ -159,6 +159,22 @@ export const KeyDates = () => {
           ))}
         </Box>
       </Box>
+
+      {/* Registration deadline — highlighted note under the table */}
+      {admissionScreenData.keyDates.deadlineNote && (
+        <Typography
+          sx={{
+            marginTop: { xs: "12px", md: "16px" },
+            fontFamily: "Inter",
+            fontWeight: 700,
+            fontSize: { xs: "13px", md: "15px" },
+            color: "rgba(251, 127, 5, 1)",
+            lineHeight: "150%",
+          }}
+        >
+          {admissionScreenData.keyDates.deadlineNote}
+        </Typography>
+      )}
     </Box>
   );
 };

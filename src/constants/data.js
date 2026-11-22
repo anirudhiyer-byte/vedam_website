@@ -275,7 +275,7 @@ export const homeScreenData = {
     background_video: "/vid/videoBgNew.mp4",
     title: "Learn Tech by Building\u00A0It",
     subtitle:
-      "Build real products from Day 1. A 4-year on-campus CS & AI program for future founders and leaders, with a B.Tech degree awarded by Ajeenkya DY Patil University, Pune or Sushant University, Gurugram (both UGC-recognised).",
+      "A 4-year on-campus CS & AI program for future founders and leaders, with a B.Tech degree awarded by Ajeenkya DY Patil University, Pune or Sushant University, Gurugram (both UGC-recognised).",
   },
   fromEducationToEntrance: {
     // title: "",
@@ -1053,11 +1053,12 @@ export const admissionScreenData = {
       "Final Offer",
     ],
     secondArray: [
-      "3rd Dec",
+      "3rd Dec 2026",
       "2 days from the test",
       "Within 5 days of VSAT Result",
       "Within 12 days of VSAT Result",
     ],
+    deadlineNote: "⏳ Registration closes 2nd Dec 2026, 11:59 PM.",
     closedNote: "Applications for the 2027 intake are now open.",
   },
   admissionProcess: {
