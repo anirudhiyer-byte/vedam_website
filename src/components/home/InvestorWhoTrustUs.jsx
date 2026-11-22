@@ -87,23 +87,6 @@ export const InvestorWhoTrustUs = () => {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Qualifier — body-text size, above the logos (AICTE/ASCI prominence) */}
-      <Typography
-        textAlign={"center"}
-        sx={{
-          marginBottom: { xs: "12px", md: "20px" },
-          whiteSpace: "normal",
-          maxWidth: 840,
-          mx: "auto",
-          fontSize: { xs: "12px", md: "14px" },
-          fontFamily: "Inter",
-          color: "#1E1E1E",
-          lineHeight: "150%",
-        }}
-      >
-        {homeScreenData.investorWhoTrustUs.bottomText}
-      </Typography>
-
       <Box
         ref={carouselRef}
         sx={{
@@ -146,6 +129,23 @@ export const InvestorWhoTrustUs = () => {
           )
         )}
       </Box>
+
+      {/* Qualifier — small print, below the logos */}
+      <Typography
+        textAlign={"center"}
+        sx={{
+          marginTop: { xs: "10px", md: "14px" },
+          whiteSpace: "normal",
+          maxWidth: 840,
+          mx: "auto",
+          fontSize: { xs: "10px", md: "11px" },
+          fontFamily: "Inter",
+          color: "#667085",
+          lineHeight: "150%",
+        }}
+      >
+        {homeScreenData.investorWhoTrustUs.bottomText}
+      </Typography>
     </Box>
   );
 };

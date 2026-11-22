@@ -69,25 +69,25 @@ export const ImageGrid = () => {
         marginBottom: { xs: "0.5rem", md: "2rem" },
       }}
     >
-      {/* Qualifier — body-text size, above the logos (AICTE/ASCI prominence) */}
+      {/* Sliding Rows */}
+      <SlidingRow images={row1} reverse={false} speed={SLIDE_DURATION} />
+      <SlidingRow images={row2} reverse={true} speed={SLIDE_DURATION + 7} />
+
+      {/* Qualifier — small print, below the logos */}
       <Typography
         textAlign={"center"}
         sx={{
-          marginBottom: { xs: "12px", md: "20px" },
+          marginTop: { xs: "10px", md: "14px" },
           maxWidth: 840,
           mx: "auto",
-          fontSize: { xs: "12px", md: "14px" },
+          fontSize: { xs: "10px", md: "11px" },
           fontFamily: "Inter",
-          color: "#1E1E1E",
+          color: "#667085",
           lineHeight: "150%",
         }}
       >
         {homeScreenData.fromEducationToEntrance.bottomText}
       </Typography>
-
-      {/* Sliding Rows */}
-      <SlidingRow images={row1} reverse={false} speed={SLIDE_DURATION} />
-      <SlidingRow images={row2} reverse={true} speed={SLIDE_DURATION + 7} />
 
       {/* Keyframes for sliding animation */}
       <style jsx global>{`

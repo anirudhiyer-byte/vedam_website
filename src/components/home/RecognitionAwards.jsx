@@ -21,21 +21,6 @@ const RecognitionAwards = () => {
                 alignItems: "flex-start",
             }}
         >
-            {/* Qualifier — body-text size, above the award images (AICTE/ASCI prominence) */}
-            <Typography
-                textAlign={"center"}
-                sx={{
-                    width: "100%",
-                    marginBottom: { xs: "12px", md: "20px" },
-                    fontSize: { xs: "12px", md: "14px" },
-                    fontFamily: "Inter",
-                    color: "#1E1E1E",
-                    lineHeight: "150%",
-                }}
-            >
-                {homeScreenData.Recognitionawards.bottomText}
-            </Typography>
-
             {/* Awards Card */}
             <Box
                 sx={{
@@ -91,6 +76,21 @@ const RecognitionAwards = () => {
                     </Box>
                 ))}
             </Box>
+
+            {/* Qualifier — small print, below the award images */}
+            <Typography
+                textAlign={"center"}
+                sx={{
+                    width: "100%",
+                    marginTop: { xs: "10px", md: "14px" },
+                    fontSize: { xs: "10px", md: "11px" },
+                    fontFamily: "Inter",
+                    color: "#667085",
+                    lineHeight: "150%",
+                }}
+            >
+                {homeScreenData.Recognitionawards.bottomText}
+            </Typography>
         </Box>
     );
 };

@@ -641,7 +641,7 @@ export default function PlacementsPage({ config }) {
             >
                 <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                     <Typography component="h1" sx={gradientText}>{placementExpertise.heading}</Typography>
-                    <Typography sx={{ ...bodyText, maxWidth: 840 }}>
+                    <Typography sx={{ ...bodyText, fontWeight: 400, fontSize: { xs: "10px", md: "12px" }, color: "#667085", maxWidth: 840 }}>
                         {placementExpertise.description}
                     </Typography>
                 </Box>

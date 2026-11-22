@@ -216,9 +216,9 @@ export default function Footer() {
           }}
         >
           <Typography variant="body2" sx={{
-            fontSize: { xs: 11, sm: 13 },
-            lineHeight: 1.6,
-            color: "rgba(255, 255, 255, 0.85)",
+            fontSize: { xs: 9, sm: 10 },
+            lineHeight: 1.55,
+            color: "rgba(255, 255, 255, 0.8)",
           }}>
             The four-year B.Tech programmes are offered and the degrees awarded by Ajeenkya DY Patil University, Pune, and Sushant University, Gurugram — both UGC-recognised and AICTE-approved. Vedam School of Technology provides the on-campus learning experience and career support. Past record is no guarantee of future prospects.
           </Typography>
