@@ -1,12 +1,9 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Box, Typography, Stack, Button } from "@mui/material";
+import { Box, Typography, Stack } from "@mui/material";
 import { usePathname } from "next/navigation";
 
-const REGISTER_INTEREST_URL =
-  "https://one.vedam.org/apply?utm_source=vedam_website&utm_medium=sticky_header&utm_campaign=vsat_apply";
-
-// VSAT Early Bird registration deadline — 2 Dec 2026, 11:59:59 PM IST.
+// VSAT early intake registration deadline — 2 Dec 2026, 11:59:59 PM IST.
 const DEADLINE = new Date("2026-12-02T23:59:59+05:30").getTime();
 
 function getRemaining() {
@@ -66,7 +63,7 @@ export default function AnnouncementBanner() {
         >
           {countdownActive ? (
             <>
-              VSAT Early Bird registration closes in{" "}
+              VSAT early intake registration closes in{" "}
               <Box
                 component="span"
                 sx={{
@@ -84,36 +81,6 @@ export default function AnnouncementBanner() {
             "2027 Admissions are open, Register now and give VSAT"
           )}
         </Typography>
-        <Button
-          component="a"
-          href={REGISTER_INTEREST_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          disableElevation
-          sx={{
-            flexShrink: 0,
-            backgroundColor: "#FFFFFF",
-            color: "#6C10BC",
-            fontFamily: "Inter, sans-serif",
-            fontWeight: 700,
-            fontSize: { xs: 11, sm: 14 },
-            lineHeight: 1,
-            textTransform: "none",
-            whiteSpace: "nowrap",
-            borderRadius: "999px",
-            px: { xs: 1.5, sm: 2.25 },
-            py: { xs: 0.5, sm: 0.75 },
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.18)",
-            transition: "transform 180ms ease, box-shadow 180ms ease",
-            "&:hover": {
-              backgroundColor: "#FFFFFF",
-              transform: "translateY(-1px)",
-              boxShadow: "0 4px 14px rgba(0, 0, 0, 0.28)",
-            },
-          }}
-        >
-          Register Now
-        </Button>
       </Stack>
     </Box>
   );
