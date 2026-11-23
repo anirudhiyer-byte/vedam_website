@@ -43,7 +43,7 @@ export default function AnnouncementBanner() {
   return (
     <Box
       sx={{
-        background: "linear-gradient(95.22deg, #FB7F05 2.91%, #6C10BC 99.18%)",
+        background: "linear-gradient(90deg, #7C2DE6 0%, #5A17A0 100%)",
         color: "white",
         py: 1,
         position: "sticky",

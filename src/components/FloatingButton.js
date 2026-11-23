@@ -119,14 +119,14 @@ const FloatingButton = () => {
           sx={{
             fontSize: "clamp(12px, 2.5vw, 20px)",
             color: "#F9F9F9",
-            background: "linear-gradient(95.22deg, #FB7F05 2.91%, #6C10BC 99.18%)",
+            backgroundColor: "#6C10BC",
             borderRadius: "8px",
             padding: "12px 24px",
             boxShadow: "0px 0px 11.2px rgba(255, 255, 255, 0.25)",
             textTransform: "none",
-            transition: "box-shadow 0.3s ease",
+            transition: "box-shadow 0.3s ease, background-color 0.3s ease",
             "&:hover": {
-              background: "linear-gradient(95.22deg, #FB7F05 2.91%, #6C10BC 99.18%)",
+              backgroundColor: "#7A2BE0",
               boxShadow: "0px 0px 16px rgba(255, 255, 255, 0.5)",
             },
           }}
