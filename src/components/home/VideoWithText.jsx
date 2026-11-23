@@ -2,7 +2,6 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import Button from "@mui/material/Button";
-import Image from "next/image";
 
 export const VideoWithText = ({ title, subtitle, isImg, videoUrl, imageUrl, imageAlt = "Vedam School of Technology - 4-year CS & AI program, BTech degree by UGC-approved universities" }) => {
   return (
@@ -34,33 +33,12 @@ export const VideoWithText = ({ title, subtitle, isImg, videoUrl, imageUrl, imag
       {/* Background Media */}
       {!isImg ? (
         <>
-          {/* Mobile Poster Image */}
+          {/* Background Video — now plays on mobile and desktop
+              (muted + playsInline lets it autoplay on phones; the poster
+              image shows instantly while the video loads) */}
           <Box
             sx={{
-              display: { xs: "block", md: "none" },
-              position: "absolute",
-              inset: 0,
-              zIndex: 0,
-            }}
-          >
-            <Image
-              src="/img/college-poster.webp"
-              alt={imageAlt}
-              fill
-              priority
-              fetchPriority="high"
-              quality={70}
-              sizes="100vw"
-              style={{
-                objectFit: "cover",
-              }}
-            />
-          </Box>
-
-          {/* Desktop Video */}
-          <Box
-            sx={{
-              display: { xs: "none", md: "block" },
+              display: "block",
               position: "absolute",
               inset: 0,
               zIndex: 0,
@@ -202,10 +180,11 @@ export const VideoWithText = ({ title, subtitle, isImg, videoUrl, imageUrl, imag
         >
           <Button
             sx={{
+              position: "relative",
               fontSize: { xs: "0.875rem", sm: "1rem" },
-              color: "#F9F9F9",
+              color: "#FFFFFF",
               order: { xs: 1, sm: 2 },
-              backgroundColor: "#FF7829",
+              backgroundColor: "transparent",
               borderRadius: "14px",
               padding: {
                 xs: "12px 28px",
@@ -217,11 +196,26 @@ export const VideoWithText = ({ title, subtitle, isImg, videoUrl, imageUrl, imag
               },
               textTransform: "none",
               transition:
-                "transform 0.25s ease, background-color 0.25s ease",
+                "transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease",
+              // Thin orange→purple gradient border over a fully transparent fill
+              "&::before": {
+                content: '""',
+                position: "absolute",
+                inset: 0,
+                padding: "1.5px",
+                borderRadius: "inherit",
+                background:
+                  "linear-gradient(95deg, #FB7F05 0%, #6C10BC 100%)",
+                WebkitMask:
+                  "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                WebkitMaskComposite: "xor",
+                maskComposite: "exclude",
+                pointerEvents: "none",
+              },
               "&:hover": {
-                backgroundColor: "#e66820",
+                backgroundColor: "rgba(255, 255, 255, 0.08)",
                 transform: "translateY(-2px)",
-                boxShadow: "0 4px 20px rgba(255, 120, 41, 0.3)",
+                boxShadow: "0 4px 20px rgba(108, 16, 188, 0.3)",
               },
             }}
             href="https://one.vedam.org/apply?utm_source=vedam_website&utm_medium=home_video&utm_campaign=vsat_apply"

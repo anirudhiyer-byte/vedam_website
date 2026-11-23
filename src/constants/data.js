@@ -275,7 +275,7 @@ export const homeScreenData = {
     background_video: "/vid/videoBgNew.mp4",
     title: "Learn Tech by Building\u00A0It",
     subtitle:
-      "A 4-year on-campus CS & AI program for future founders and leaders, with a B.Tech degree awarded by Ajeenkya DY Patil University, Pune or Sushant University, Gurugram (both UGC-recognised).",
+      "A 4-year on-campus CS & AI program for future founders and leaders, with a B.Tech degree awarded by ADYP University, Pune or Sushant University, Gurugram (both UGC-recognised).",
   },
   fromEducationToEntrance: {
     // title: "",
