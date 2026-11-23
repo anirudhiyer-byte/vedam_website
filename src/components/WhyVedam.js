@@ -26,7 +26,7 @@ const WhyVedam = ({ data }) => {
         // Full width — right edge lines up with the campus cards above.
         width: "100%",
         display: "grid",
-        gridTemplateColumns: { xs: "1fr", md: "1fr 1fr 1.4fr" },
+        gridTemplateColumns: { xs: "1fr 1fr", md: "1fr 1fr 1.4fr" },
         gap: "16px",
       }}
     >
@@ -61,7 +61,7 @@ const WhyVedam = ({ data }) => {
             aspectRatio: { xs: "1660 / 2065", md: "auto" },
             borderRadius: "16px",
             overflow: "hidden",
-            gridColumn: { md: "3" },
+            gridColumn: { xs: "1 / -1", md: "3" },
             gridRow: { md: "1 / span 2" },
           }}
         >
