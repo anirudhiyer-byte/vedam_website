@@ -3,8 +3,8 @@ import { useState, useEffect } from "react";
 import { Box, Typography, Stack } from "@mui/material";
 import { usePathname } from "next/navigation";
 
-// VSAT early intake registration deadline — 2 Dec 2026, 11:59:59 PM IST.
-const DEADLINE = new Date("2026-12-02T23:59:59+05:30").getTime();
+// VSAT early intake registration deadline — 22 Dec 2026, 11:59:59 PM IST.
+const DEADLINE = new Date("2026-12-22T23:59:59+05:30").getTime();
 
 function getRemaining() {
   const diff = DEADLINE - Date.now();
