@@ -144,7 +144,7 @@ export const instructorData = [
     imageUrl: "/img/instructors/KumarKaran.webp",
     name: "Kumar Karan",
     logo: "/img/instructors/amazon_icon.webp",
-    designation: "IISC Bangalore",
+    designation: "Academic Head at Vedam | IISc Bangalore",
     info: "Ex-Amazon",
     college: "IISC Bangalore",
     linkedIn: "https://www.linkedin.com/in/kk-engineer/",
