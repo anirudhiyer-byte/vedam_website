@@ -2,39 +2,43 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Box, IconButton } from "@mui/material";
+import { Box, IconButton, Typography } from "@mui/material";
 import KeyboardArrowLeftRoundedIcon from "@mui/icons-material/KeyboardArrowLeftRounded";
 import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRightRounded";
 
-const posterBackground = "#0C092F";
+const titleGradient = "linear-gradient(90deg, #FB7F05 0%, #6C10BC 42.11%)";
 
 // Unified carousel: plain-image slides plus one clickable video slide.
 // A slide with a `video` field opens the YouTube embed in place when tapped.
 const slides = [
     {
-        src: "/img/studentSuccess/outcome_home_internships.webp",
+        title: "Real Outcomes from 1st Year",
+        src: "/img/studentSuccess/outcome_home_internships_card.webp",
         alt: "Vedam first-year students secured 8+ paid internships",
         width: 5190,
-        height: 2320,
+        height: 1955,
     },
     {
-        src: "/img/studentSuccess/outcome_home_global.webp",
+        title: "Global Outcomes in 1st Year",
+        src: "/img/studentSuccess/outcome_home_global_card.webp",
         alt: "Vedam students cracked global opportunities on LFX and HackerOne",
         width: 5190,
-        height: 2310,
+        height: 1955,
     },
     {
-        src: "/img/studentSuccess/outcome_home_jee.webp",
+        title: "Student Achievers at Vedam",
+        src: "/img/studentSuccess/outcome_home_jee_card.webp",
         alt: "Students with 96+ JEE percentile have chosen Vedam School of Technology",
         width: 5190,
-        height: 2305,
+        height: 1955,
         video: "https://www.youtube.com/embed/XvTqUQL1JIY?autoplay=1&start=1",
     },
     {
-        src: "/img/studentSuccess/outcome_home_hackathon.webp",
+        title: "Student Achievements at Vedam",
+        src: "/img/studentSuccess/outcome_home_hackathon_card.webp",
         alt: "Vedam students secured 2nd place at Hack with Hyderabad 3.0, Microsoft Campus",
         width: 5190,
-        height: 2305,
+        height: 1955,
     },
 ];
 
@@ -72,7 +76,6 @@ export const StudentsAtVedam = () => {
                 position: "relative",
                 left: "50%",
                 transform: "translateX(-50%)",
-                backgroundColor: posterBackground,
                 py: { xs: "20px", md: "44px" },
             }}
         >
@@ -133,6 +136,22 @@ export const StudentsAtVedam = () => {
                                         outline: "none",
                                     }}
                                 >
+                                    <Typography
+                                        component="h2"
+                                        fontFamily="Inter"
+                                        sx={{
+                                            fontWeight: 700,
+                                            lineHeight: "120%",
+                                            letterSpacing: "-2%",
+                                            fontSize: "clamp(1.3rem, 2.5vw, 2rem)",
+                                            background: titleGradient,
+                                            WebkitBackgroundClip: "text",
+                                            WebkitTextFillColor: "transparent",
+                                            mb: { xs: "12px", md: "20px" },
+                                        }}
+                                    >
+                                        {slide.title}
+                                    </Typography>
                                     {isPlaying ? (
                                         <Box
                                             sx={{
