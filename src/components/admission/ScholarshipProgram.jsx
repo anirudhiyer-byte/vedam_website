@@ -1,13 +1,14 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import { ScholarshipTerms } from "./ScholarshipTerms";
+import { ScholarshipHoverCard } from "./ScholarshipHoverCard";
 
 const scholarships = {
   description: "Talent shouldn't wait on finances. Vedam rewards merit, achievement, and potential — with scholarships that make the best education accessible to the best students.",
   items: [
-    { title: "Merit Based Scholarship", percent: "Upto 100%", desc: "Recognizes academic excellence, unique talent and leadership potential.", img: "/img/program/scholarship-merit.webp" },
-    { title: "Women in Tech Scholarship", percent: "Upto 20%", desc: "Empowering and supporting women in tech for growth and success.", img: "/img/program/scholarship-women.webp" },
-    { title: "Need Based Scholarship", percent: "Upto 30%", desc: "Focused on specific fields of study or demonstrating financial needs.", img: "/img/program/scholarship-need.webp" },
+    { title: "Merit Based Scholarship", percent: "Upto 100%", cardImg: "/img/program/scholarship-card-merit.webp", hoverText: "Decided on your overall application: VSAT score, Class 12 / JEE performance and your personal interview." },
+    { title: "Women in Tech Scholarship", percent: "Upto 20%", cardImg: "/img/program/scholarship-card-women.webp", hoverText: "Awarded to eligible women applicants on the strength of their overall profile." },
+    { title: "Need Based Scholarship", percent: "Upto 30%", cardImg: "/img/program/scholarship-card-need.webp", hoverText: "Granted against the required proof-of-need documents." },
   ],
 };
 
@@ -40,26 +41,35 @@ export const ScholarshipProgram = () => {
 
       {/* ── Mobile cards ── */}
       <Box sx={{ display: { xs: "flex", md: "none" }, flexDirection: "column", gap: "4px" }}>
-        {items.map(({ title, percent, desc, img }) => (
+        {items.map(({ title, percent, hoverText, cardImg }) => (
           <Box
             key={title}
             sx={{
-              bgcolor: "black",
+              bgcolor: "#201A37",
               border: "0.216px solid rgba(132,132,132,0.5)",
               borderRadius: "10px",
               overflow: "hidden",
               display: "flex",
               alignItems: "center",
-              gap: "17px",
+              gap: "12px",
               px: "10px",
-              py: "8px",
+              py: "6px",
             }}
           >
             <Box
               component="img"
-              src={img}
+              src={cardImg}
               alt={title}
-              sx={{ width: "64px", height: "64px", objectFit: "contain", flexShrink: 0 }}
+              sx={{
+                width: "84px",
+                height: "84px",
+                objectFit: "cover",
+                objectPosition: "50% 38%",
+                flexShrink: 0,
+                transform: "scale(1.15)",
+                WebkitMaskImage: "radial-gradient(circle at center, #000 45%, transparent 72%)",
+                maskImage: "radial-gradient(circle at center, #000 45%, transparent 72%)",
+              }}
             />
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Typography
@@ -85,7 +95,7 @@ export const ScholarshipProgram = () => {
                   lineHeight: 1.2,
                 }}
               >
-                {desc}
+                {hoverText}
               </Typography>
             </Box>
           </Box>
@@ -101,78 +111,8 @@ export const ScholarshipProgram = () => {
           justifyContent: "space-between",
         }}
       >
-        {items.map(({ title, percent, desc, img }) => (
-          <Box
-            key={title}
-            sx={{
-              flex: 1,
-              bgcolor: "#0E020F",
-              borderRadius: "20px",
-              height: "365px",
-              overflow: "hidden",
-              position: "relative",
-              display: "flex",
-              flexDirection: "column",
-              p: "20px",
-              gap: "12px",
-            }}
-          >
-            <Box
-              component="img"
-              src={img}
-              alt={title}
-              sx={{
-                position: "absolute",
-                bottom: 0,
-                left: "50%",
-                transform: "translateX(-50%)",
-                width: "80%",
-                height: "auto",
-                objectFit: "contain",
-                maxHeight: "260px",
-              }}
-            />
-            <Box sx={{ position: "relative", zIndex: 1, textAlign: "center" }}>
-              <Typography
-                sx={{
-                  fontFamily: "Inter",
-                  fontWeight: 700,
-                  color: "white",
-                  fontSize: "18px",
-                  letterSpacing: "-0.36px",
-                  lineHeight: 1.2,
-                  mb: "4px",
-                }}
-              >
-                {title}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: "Inter",
-                  fontWeight: 600,
-                  color: "#F97D03",
-                  fontSize: "18px",
-                  letterSpacing: "-0.36px",
-                  lineHeight: 1.2,
-                  mb: "8px",
-                }}
-              >
-                {percent}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: "Inter",
-                  fontWeight: 500,
-                  color: "white",
-                  fontSize: "16px",
-                  letterSpacing: "-0.32px",
-                  lineHeight: 1.2,
-                }}
-              >
-                {desc}
-              </Typography>
-            </Box>
-          </Box>
+        {items.map(({ title, percent, hoverText, cardImg }) => (
+          <ScholarshipHoverCard key={title} title={title} percent={percent} hoverText={hoverText} img={cardImg} />
         ))}
       </Box>
 
