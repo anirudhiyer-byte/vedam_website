@@ -284,7 +284,7 @@ export const InCollaborationWith = () => {
                 )}
               </Box>
 
-              <Box sx={{ minHeight: { md: "88px" } }}>
+              <Box sx={{ flexGrow: 1 }}>
                 <Typography
                   sx={{
                     color: "#1E1E1E",
@@ -299,7 +299,7 @@ export const InCollaborationWith = () => {
                 <Typography
                   sx={{
                     color: "#6C10BC",
-                    fontSize: { xs: "0.9rem", md: "1rem" },
+                    fontSize: { xs: "1rem", md: "1.2rem" },
                     fontWeight: 600,
                     lineHeight: 1.35,
                     textAlign: "center",
