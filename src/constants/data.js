@@ -1084,7 +1084,7 @@ export const admissionScreenData = {
         title: "Take the VSAT",
         subtitle:
           "It is an entrance test conducted online.",
-        subtitle1: "Attempt your VSAT within 24 Hours",
+        subtitle1: "Attempt your VSAT on the selected test slot",
         showButton: false,
       },
       {
