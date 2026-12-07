@@ -5,6 +5,7 @@ import { Box, Typography, Button } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import { ScholarshipTerms } from "@/components/admission/ScholarshipTerms";
+import { ScholarshipHoverCard } from "@/components/admission/ScholarshipHoverCard";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared styles
@@ -785,23 +786,33 @@ export default function ProgramPage({ config }) {
 
         {/* Mobile */}
         <Box sx={{ display: { xs: "flex", md: "none" }, flexDirection: "column", gap: "4px" }}>
-          {scholarships.items.map(({ title, percent, desc, img }) => (
+          {scholarships.items.map(({ title, percent, hoverText, cardImg }) => (
             <Box
               key={title}
               sx={{
-                bgcolor: "black", border: "0.216px solid rgba(132,132,132,0.5)",
+                bgcolor: "#201A37", border: "0.216px solid rgba(132,132,132,0.5)",
                 borderRadius: "10px", overflow: "hidden",
                 display: "flex", alignItems: "center",
-                gap: "17px", px: "10px", py: "8px",
+                gap: "12px", px: "10px", py: "6px",
               }}
             >
-              <Box component="img" src={img} alt={title} sx={{ width: "64px", height: "64px", objectFit: "contain", flexShrink: 0 }} />
+              <Box
+                component="img"
+                src={cardImg}
+                alt={title}
+                sx={{
+                  width: "84px", height: "84px", objectFit: "cover", objectPosition: "50% 38%", flexShrink: 0,
+                  transform: "scale(1.15)",
+                  WebkitMaskImage: "radial-gradient(circle at center, #000 45%, transparent 72%)",
+                  maskImage: "radial-gradient(circle at center, #000 45%, transparent 72%)",
+                }}
+              />
               <Box sx={{ flex: 1, minWidth: 0 }}>
                 <Typography component="h3" sx={{ fontFamily: "Inter, sans-serif", fontWeight: 700, color: "white", fontSize: "10px", letterSpacing: "-0.2px", lineHeight: 1.2, mb: "4px", mt: 0 }}>
                   {`${title} (${percent})`}
                 </Typography>
                 <Typography sx={{ fontFamily: "Inter, sans-serif", fontWeight: 500, color: "white", fontSize: "8px", letterSpacing: "-0.16px", lineHeight: 1.2 }}>
-                  {desc}
+                  {hoverText}
                 </Typography>
               </Box>
             </Box>
@@ -810,33 +821,8 @@ export default function ProgramPage({ config }) {
 
         {/* Desktop */}
         <Box sx={{ display: { xs: "none", md: "flex" }, flexDirection: "row", gap: "20px", justifyContent: "space-between" }}>
-          {scholarships.items.map(({ title, percent, desc, img }) => (
-            <Box
-              key={title}
-              sx={{
-                flex: 1, bgcolor: "#0E020F", borderRadius: "20px",
-                height: "365px", overflow: "hidden",
-                position: "relative", display: "flex", flexDirection: "column",
-                p: "20px", gap: "12px",
-              }}
-            >
-              <Box
-                component="img"
-                src={img}
-                alt={title}
-                sx={{
-                  position: "absolute", bottom: 0, left: "50%",
-                  transform: "translateX(-50%)",
-                  width: "80%", height: "auto", objectFit: "contain",
-                  maxHeight: "260px",
-                }}
-              />
-              <Box sx={{ position: "relative", zIndex: 1, textAlign: "center" }}>
-                <Typography component="h3" aria-label={`${title} (${percent})`} sx={{ fontFamily: "Inter, sans-serif", fontWeight: 700, color: "white", fontSize: "18px", letterSpacing: "-0.36px", lineHeight: 1.2, mb: "4px", mt: 0 }}>{title}</Typography>
-                <Typography sx={{ fontFamily: "Inter, sans-serif", fontWeight: 600, color: "#F97D03", fontSize: "18px", letterSpacing: "-0.36px", lineHeight: 1.2, mb: "8px" }}>{percent}</Typography>
-                <Typography sx={{ fontFamily: "Inter, sans-serif", fontWeight: 500, color: "white", fontSize: "16px", letterSpacing: "-0.32px", lineHeight: 1.2 }}>{desc}</Typography>
-              </Box>
-            </Box>
+          {scholarships.items.map(({ title, percent, hoverText, cardImg }) => (
+            <ScholarshipHoverCard key={title} title={title} percent={percent} hoverText={hoverText} img={cardImg} />
           ))}
         </Box>
 

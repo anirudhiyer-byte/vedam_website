@@ -118,9 +118,9 @@ export const gurugramConfig = {
     scholarships: {
         description: "Talent shouldn't wait on finances. Vedam rewards merit, achievement, and potential — with scholarships that make the best education accessible to the best students.",
         items: [
-            { title: "Merit Based Scholarship", percent: "Upto 100%", desc: "Recognizes academic excellence, unique talent and leadership potential.", img: "/img/program/scholarship-merit.webp" },
-            { title: "Women in Tech Scholarship", percent: "Upto 20%", desc: "Empowering and supporting women in tech for growth and success.", img: "/img/program/scholarship-women.webp" },
-            { title: "Need Based Scholarship", percent: "Upto 30%", desc: "Focused on specific fields of study or demonstrating financial needs.", img: "/img/program/scholarship-need.webp" },
+            { title: "Merit Based Scholarship", percent: "Upto 100%", desc: "Recognizes academic excellence, unique talent and leadership potential.", img: "/img/program/scholarship-merit.webp", cardImg: "/img/program/scholarship-card-merit.webp", hoverText: "Decided on your overall application: VSAT score, Class 12 / JEE performance and your personal interview." },
+            { title: "Women in Tech Scholarship", percent: "Upto 20%", desc: "Empowering and supporting women in tech for growth and success.", img: "/img/program/scholarship-women.webp", cardImg: "/img/program/scholarship-card-women.webp", hoverText: "Awarded to eligible women applicants on the strength of their overall profile." },
+            { title: "Need Based Scholarship", percent: "Upto 30%", desc: "Focused on specific fields of study or demonstrating financial needs.", img: "/img/program/scholarship-need.webp", cardImg: "/img/program/scholarship-card-need.webp", hoverText: "Granted against the required proof-of-need documents." },
         ],
     },
 
@@ -397,9 +397,9 @@ export const puneConfig = {
     scholarships: {
         description: "We believe every deserving student should have access to world-class education. ADYPU and Vedam jointly offer scholarships that recognise talent, support diversity, and remove financial barriers.",
         items: [
-            { title: "Merit Based Scholarship", percent: "Up to 100%", desc: "Recognizes academic excellence, unique talent and leadership potential.", img: "/img/program/scholarship-merit.webp" },
-            { title: "Women in Tech Scholarship", percent: "Upto 20%", desc: "Empowering and supporting women in tech for growth and success.", img: "/img/program/scholarship-women.webp" },
-            { title: "Need Based Scholarship", percent: "Upto 30%", desc: "Focused on specific fields of study or demonstrating financial needs.", img: "/img/program/scholarship-need.webp" },
+            { title: "Merit Based Scholarship", percent: "Upto 100%", desc: "Recognizes academic excellence, unique talent and leadership potential.", img: "/img/program/scholarship-merit.webp", cardImg: "/img/program/scholarship-card-merit.webp", hoverText: "Decided on your overall application: VSAT score, Class 12 / JEE performance and your personal interview." },
+            { title: "Women in Tech Scholarship", percent: "Upto 20%", desc: "Empowering and supporting women in tech for growth and success.", img: "/img/program/scholarship-women.webp", cardImg: "/img/program/scholarship-card-women.webp", hoverText: "Awarded to eligible women applicants on the strength of their overall profile." },
+            { title: "Need Based Scholarship", percent: "Upto 30%", desc: "Focused on specific fields of study or demonstrating financial needs.", img: "/img/program/scholarship-need.webp", cardImg: "/img/program/scholarship-card-need.webp", hoverText: "Granted against the required proof-of-need documents." },
         ],
     },
 
