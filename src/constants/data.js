@@ -141,14 +141,13 @@ export const expertsData = [
 ];
 export const instructorData = [
   {
-    imageUrl: "/img/instructors/Subhesh_New.webp",
-    name: "Subhesh Kumar",
-    logo: "/img/instructors/google.webp",
-    designation: "6 yrs+ teaching experience",
-    info: "Ex-Google",
-    college: "B.Tech. from DTU (formely DCE)",
-    linkedIn: "https://in.linkedin.com/in/subhu9",
-    isGoogle: true
+    imageUrl: "/img/instructors/KumarKaran.webp",
+    name: "Kumar Karan",
+    logo: "/img/instructors/amazon_icon.webp",
+    designation: "IISC Bangalore",
+    info: "Ex-Amazon",
+    college: "IISC Bangalore",
+    linkedIn: "https://www.linkedin.com/in/kk-engineer/",
   },
   {
     imageUrl: "/img/instructors/Aman_Instructor.webp",
