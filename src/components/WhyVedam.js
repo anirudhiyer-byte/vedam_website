@@ -21,11 +21,11 @@ const WhyVedam = () => (
         sx={{ position: "relative", width: "100%", borderRadius: { xs: "7px", md: "10px" }, overflow: "hidden" }}
       >
         {/* Mobile */}
-        <Box sx={{ display: { xs: "block", md: "none" }, position: "relative", aspectRatio: "676 / 560" }}>
+        <Box sx={{ display: { xs: "block", md: "none" }, position: "relative", aspectRatio: "507 / 420" }}>
           <Image src={item.mobile} alt={item.title} fill sizes="50vw" style={{ objectFit: "cover" }} />
         </Box>
         {/* Desktop */}
-        <Box sx={{ display: { xs: "none", md: "block" }, position: "relative", aspectRatio: "1000 / 976" }}>
+        <Box sx={{ display: { xs: "none", md: "block" }, position: "relative", aspectRatio: "750 / 732" }}>
           <Image src={item.desktop} alt={item.title} fill sizes="(max-width: 1536px) 25vw, 360px" style={{ objectFit: "cover" }} />
         </Box>
       </Box>
