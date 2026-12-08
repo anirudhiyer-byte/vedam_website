@@ -1619,29 +1619,15 @@ export const teamVedamScreenData = [
 
 // Why Vedam — four USP cards (finished card graphics; title baked in).
 export const whyVedamUsps = [
-  { key: "code", title: "Code from Day 1", desktop: "/img/whyvedam/usp_code_desktop.webp", mobile: "/img/whyvedam/usp_code_mobile.webp" },
-  { key: "top5", title: "Only Top 5% Get In", desktop: "/img/whyvedam/usp_top5_desktop.webp", mobile: "/img/whyvedam/usp_top5_mobile.webp" },
   { key: "ai", title: "AI-First Curriculum", desktop: "/img/whyvedam/usp_ai_desktop.webp", mobile: "/img/whyvedam/usp_ai_mobile.webp" },
   { key: "maang", title: "Learn From MAANG Experts", desktop: "/img/whyvedam/usp_maang_desktop.webp", mobile: "/img/whyvedam/usp_maang_mobile.webp" },
+  { key: "top5", title: "Only Top 5% Get In", desktop: "/img/whyvedam/usp_top5_desktop.webp", mobile: "/img/whyvedam/usp_top5_mobile.webp" },
+  { key: "code", title: "Code from Day 1", desktop: "/img/whyvedam/usp_code_desktop.webp", mobile: "/img/whyvedam/usp_code_mobile.webp" },
 ];
 
 // Vedam Advantage — tabs (desktop) / accordion (mobile). Each chip `img` is a
 // finished chip graphic (illustration + label baked in); `label` is for alt text.
 export const vedamAdvantageData = [
-  {
-    key: "industry",
-    icon: "building",
-    title: "Industry Immersion",
-    tabSubtitle: "Hackathons & company immersion",
-    panelSubtitle: "Hackathons & company immersion",
-    description:
-      "Experience how tech companies really work, through national level hackathons, company visits and live industry projects.",
-    chips: [
-      { label: "Hackathons", img: "/img/whyvedam/chip_hackathons.webp" },
-      { label: "Company visits", img: "/img/whyvedam/chip_company-visits.webp" },
-      { label: "Real-world teams", img: "/img/whyvedam/chip_real-world-teams.webp" },
-    ],
-  },
   {
     key: "venture",
     icon: "rocket",
@@ -1682,6 +1668,20 @@ export const vedamAdvantageData = [
       { label: "GSoC", img: "/img/whyvedam/chip_gsoc.webp" },
       { label: "LFX Mentorship", img: "/img/whyvedam/chip_lfx-mentorship.webp" },
       { label: "Outreachy", img: "/img/whyvedam/chip_outreachy.webp" },
+    ],
+  },
+  {
+    key: "industry",
+    icon: "building",
+    title: "Industry Immersion",
+    tabSubtitle: "Hackathons & company immersion",
+    panelSubtitle: "Hackathons & company immersion",
+    description:
+      "Experience how tech companies really work, through national level hackathons, company visits and live industry projects.",
+    chips: [
+      { label: "Hackathons", img: "/img/whyvedam/chip_hackathons.webp" },
+      { label: "Company visits", img: "/img/whyvedam/chip_company-visits.webp" },
+      { label: "Real-world teams", img: "/img/whyvedam/chip_real-world-teams.webp" },
     ],
   },
 ];
