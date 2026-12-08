@@ -284,18 +284,31 @@ export const InCollaborationWith = () => {
                 )}
               </Box>
 
-              <Typography
-                sx={{
-                  color: "#1E1E1E",
-                  fontSize: { xs: "1.1rem", md: "1.4rem" },
-                  fontWeight: 600,
-                  lineHeight: 1.35,
-                  textAlign: "center",
-                  minHeight: { md: "72px" },
-                }}
-              >
-                {card.description}
-              </Typography>
+              <Box sx={{ flexGrow: 1 }}>
+                <Typography
+                  sx={{
+                    color: "#1E1E1E",
+                    fontSize: { xs: "1.1rem", md: "1.4rem" },
+                    fontWeight: 600,
+                    lineHeight: 1.35,
+                    textAlign: "center",
+                  }}
+                >
+                  {card.description}
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "#6C10BC",
+                    fontSize: { xs: "1rem", md: "1.2rem" },
+                    fontWeight: 600,
+                    lineHeight: 1.35,
+                    textAlign: "center",
+                    mt: "2px",
+                  }}
+                >
+                  UGC Approved
+                </Typography>
+              </Box>
               <Button
                 {...buttonProps}
                 disableRipple={!card.isExplore}
