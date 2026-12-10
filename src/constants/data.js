@@ -1533,7 +1533,7 @@ export const faqsScreenData = [
         id: 40,
         title: "What is the fees structure of the program?",
         description:
-          "The four-year course fee for the 2027 intake is ₹18,50,000 at the Pune campus (Ajeenkya DY Patil University) and ₹18,00,000 at the Gurugram campus (Sushant University), excluding hostel and mess charges. For the full semester-wise breakdown of fees and financing options, please visit our official admissions page: https://vedam.org/admission",
+          "The four-year course fee for the 2025-26 intake was ₹18,50,000 at the Pune campus (Ajeenkya DY Patil University) and ₹18,00,000 at the Gurugram campus (Sushant University), excluding hostel and mess charges. For the full semester-wise breakdown of fees and financing options, please visit our official admissions page: https://vedam.org/admission. Please note that the fee structure for 2026-27 session will be updated soon.",
       },
       {
         id: 41,
