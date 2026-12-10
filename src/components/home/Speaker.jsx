@@ -250,8 +250,6 @@ export const Speaker = () => {
                                             backgroundRepeat: "no-repeat",
                                         }}
                                     >
-                                        {/* New talk cards already have a "Watch Talk" button baked in, so no centre play overlay */}
-                                        {!video.ratio && (
                                         <Box
                                             sx={{
                                                 position: "absolute",
@@ -278,7 +276,6 @@ export const Speaker = () => {
                                                 <path d="M8 5v14l11-7z" />
                                             </svg>
                                         </Box>
-                                        )}
                                     </Box>
                                 )}
                             </Box>
