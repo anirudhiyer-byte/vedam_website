@@ -1616,3 +1616,72 @@ export const teamVedamScreenData = [
     ],
   },
 ];
+
+// Why Vedam — four USP cards (finished card graphics; title baked in).
+export const whyVedamUsps = [
+  { key: "ai", title: "AI-First Curriculum", desktop: "/img/whyvedam/usp_ai_desktop.webp", mobile: "/img/whyvedam/usp_ai_mobile.webp" },
+  { key: "maang", title: "Learn From MAANG Experts", desktop: "/img/whyvedam/usp_maang_desktop.webp", mobile: "/img/whyvedam/usp_maang_mobile.webp" },
+  { key: "top5", title: "Only Top 5% Get In", desktop: "/img/whyvedam/usp_top5_desktop.webp", mobile: "/img/whyvedam/usp_top5_mobile.webp" },
+  { key: "code", title: "Code from Day 1", desktop: "/img/whyvedam/usp_code_desktop.webp", mobile: "/img/whyvedam/usp_code_mobile.webp" },
+];
+
+// Vedam Advantage — tabs (desktop) / accordion (mobile). Each chip `img` is a
+// finished chip graphic (illustration + label baked in); `label` is for alt text.
+export const vedamAdvantageData = [
+  {
+    key: "venture",
+    icon: "rocket",
+    title: "Venture Lab",
+    tabSubtitle: "Idea → MVP → paying users → pitch",
+    panelSubtitle: "From idea to → funded startup",
+    description:
+      "Dedicated founder program where you build an MVP, earn your first paying users and pitch for up to ₹1 Cr in seed fund support.",
+    chips: [
+      { label: "Idea to MVP", img: "/img/whyvedam/chip_idea-to-mvp.webp" },
+      { label: "Paying users", img: "/img/whyvedam/chip_paying-users.webp" },
+      { label: "Investor pitch", img: "/img/whyvedam/chip_investor-pitch.webp" },
+    ],
+  },
+  {
+    key: "competitive",
+    icon: "terminal",
+    title: "Competitive Coding Cohort",
+    tabSubtitle: "6-month ICPC-style mentorship",
+    panelSubtitle: "6-month ICPC-style mentorship",
+    description:
+      "A six-month competitive programming mentorship for a select cohort: classes, weekly problem-solving, contest prep and mock interviews with industry mentors.",
+    chips: [
+      { label: "ICPC prep", img: "/img/whyvedam/chip_icpc-prep.webp" },
+      { label: "Live contests", img: "/img/whyvedam/chip_live-contests.webp" },
+      { label: "Mock interviews", img: "/img/whyvedam/chip_mock-interviews.webp" },
+    ],
+  },
+  {
+    key: "opensource",
+    icon: "branch",
+    title: "Open Source Cohort",
+    tabSubtitle: "Built for GSoC, LFX & Outreachy",
+    panelSubtitle: "Built for GSoC, LFX & Outreachy",
+    description:
+      "A six-month open source mentorship to build a public track record of merged contributions, shipped projects and hackathon wins, reviewed by industry mentors.",
+    chips: [
+      { label: "GSoC", img: "/img/whyvedam/chip_gsoc.webp" },
+      { label: "LFX Mentorship", img: "/img/whyvedam/chip_lfx-mentorship.webp" },
+      { label: "Outreachy", img: "/img/whyvedam/chip_outreachy.webp" },
+    ],
+  },
+  {
+    key: "industry",
+    icon: "building",
+    title: "Industry Immersion",
+    tabSubtitle: "Hackathons & company immersion",
+    panelSubtitle: "Hackathons & company immersion",
+    description:
+      "Experience how tech companies really work, through national level hackathons, company visits and live industry projects.",
+    chips: [
+      { label: "Hackathons", img: "/img/whyvedam/chip_hackathons.webp" },
+      { label: "Company visits", img: "/img/whyvedam/chip_company-visits.webp" },
+      { label: "Real-world teams", img: "/img/whyvedam/chip_real-world-teams.webp" },
+    ],
+  },
+];
