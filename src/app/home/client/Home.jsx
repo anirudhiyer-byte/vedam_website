@@ -283,7 +283,7 @@ const Home = () => {
           >
             {[
               {
-                thumbnailSrc: "/img/hear_from_founder_thumbnail.webp",
+                thumbnailSrc: "/img/founder_thumbnail_2031.webp",
                 thumbnailAlt: "Watch our Co-Founder talk about Vedam",
                 iframeTitle: "Vedam Co-Founder video",
                 embedUrl: "https://www.youtube.com/embed/kxkRisXZg8Y",
