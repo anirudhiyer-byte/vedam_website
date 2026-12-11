@@ -150,16 +150,6 @@ export const instructorData = [
     linkedIn: "https://www.linkedin.com/in/kk-engineer/",
   },
   {
-    imageUrl: "/img/instructors/Aman_Instructor.webp",
-    name: "Aman Kumar",
-    logo: "/img/instructors/Microsoft_Logo.webp",
-    designation: "SDE at Apple",
-    info: "Ex-Microsoft",
-    college: "B.Tech. from DTU (formely DCE)",
-    linkedIn: "https://www.linkedin.com/in/aman5898/",
-    isGoogle: true
-  },
-  {
     imageUrl: "/img/instructors/Pankaj_New.webp",
     name: "Pankaj Kumar",
     logo: "/img/instructors/birdeye.webp",
@@ -170,13 +160,22 @@ export const instructorData = [
       "https://www.linkedin.com/in/gargpk",
   },
   {
-    imageUrl: "/img/instructors/Prasanna_New.webp",
-    name: "Prasanna Swain",
-    logo: "/img/instructors/pollard_banknote.webp",
-    designation: "Frontend Lead at Vedam",
-    info: "Ex-Pollard Banknote",
+    imageUrl: "/img/instructors/Aman_Instructor.webp",
+    name: "Aman Kumar",
+    logo: "/img/instructors/Microsoft_Logo.webp",
+    designation: "SDE at Apple",
+    info: "Ex-Microsoft",
     college: "B.Tech. from DTU (formely DCE)",
-    linkedIn: "https://www.linkedin.com/in/prasanna-swain/",
+    linkedIn: "https://www.linkedin.com/in/aman5898/",
+    isGoogle: true
+  },
+  {
+    imageUrl: "/img/instructors/Abhishek_Goel.webp",
+    name: "Abhishek Goel",
+    logo: "/img/instructors/fynd.webp",
+    designation: "Senior Software Engineer",
+    info: "Fynd",
+    linkedIn: "https://www.linkedin.com/in/goelabhishek694/",
   },
   {
     imageUrl: "/img/instructors/Jasbir_Instructor.webp",
