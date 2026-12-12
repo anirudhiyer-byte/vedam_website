@@ -103,7 +103,29 @@ export const placementConfig = {
     // ── OUTCOMES at VEDAM ────────────────────────────────────────────────────
     outcomesInVedam: {
         heading: "Outcomes at Vedam",
+        // thumbnail = desktop card, thumbnailMobile = mobile card (optional)
         videos: [
+            {
+                id: "outcome-video-hack-with-hyderabad",
+                title: "2nd Place at Hack With Hyderabad - Outcomes at Vedam",
+                videoUrl: "https://youtu.be/s90OWbs5Ed4?si=9gFAlT8tZAX9gj51",
+                thumbnail: "/img/placement/outcome_hackwithhyd.webp",
+                thumbnailMobile: "/img/placement/outcome_hackwithhyd_mob.webp",
+            },
+            {
+                id: "outcome-video-sih",
+                title: "SIH Hackathon in 1st Year - Outcomes at Vedam",
+                videoUrl: "https://youtu.be/_xqLJ0nddMU?si=0fYYHy7-QAO767wI",
+                thumbnail: "/img/placement/outcome_sih.webp",
+                thumbnailMobile: "/img/placement/outcome_sih_mob.webp",
+            },
+            {
+                id: "outcome-video-signs-to-words",
+                title: "From Signs to Words: Meet Vaani Setu - Outcomes at Vedam",
+                videoUrl: "https://youtu.be/vlg5RpGdJrQ?si=o_SWFWsAXyYNduhe",
+                thumbnail: "/img/placement/outcome_signs_to_words.webp",
+                thumbnailMobile: "/img/placement/outcome_signs_to_words_mob.webp",
+            },
             {
                 id: "outcome-video-arsh-goel",
                 title: "Arsh Goel - Outcomes at Vedam",
