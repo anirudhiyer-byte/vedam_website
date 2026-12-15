@@ -74,9 +74,10 @@ const TabButton = ({ item, active, onClick, mobile }) => (
       gap: "12px",
       px: "16px",
       py: "14px",
-      borderRadius: "14px",
-      border: active ? `1px solid ${PURPLE}` : "1px solid #ecdcff",
-      background: active ? activeBg : "#f7eeff",
+      borderRadius: mobile ? "16px" : "14px",
+      minHeight: mobile ? 67 : "auto",
+      border: active ? `1px solid ${PURPLE}` : mobile ? "1px solid transparent" : "1px solid #ecdcff",
+      background: active ? activeBg : mobile ? "#e9dcff" : "#f7eeff",
       boxShadow: active ? "2px 2px 20px rgba(118,41,252,0.7)" : "none",
       transition: "background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease",
       "&:hover": { transform: active ? "none" : "translateX(2px)" },
@@ -125,9 +126,6 @@ const TabButton = ({ item, active, onClick, mobile }) => (
   </Box>
 );
 
-const panelGradient =
-  "linear-gradient(180deg, #c28ffa 0%, #b06bfb 22%, #9a3dfe 50%, #8f22ff 78%, #8b1aff 100%)";
-
 // Desktop detail panel: finished graphic (title, text and chips baked in).
 const DesktopPanel = ({ item }) => (
   <Box
@@ -153,73 +151,25 @@ const DesktopPanel = ({ item }) => (
   </Box>
 );
 
-// Mobile panel: same look as the desktop panel, built with live text so it
-// stays readable on small screens. Chips are the same graphics, cut out.
+// Mobile panel: finished graphic (text + chips baked in), same as desktop.
 const MobilePanel = ({ item }) => (
   <Box
     sx={{
-      borderRadius: "24px",
-      background: panelGradient,
-      p: "20px 18px 22px",
-      color: "#fff",
-      display: "flex",
-      flexDirection: "column",
-      gap: "16px",
-      boxShadow: "0 10px 24px rgba(118,41,252,0.25)",
+      position: "relative",
+      width: "100%",
+      aspectRatio: item.mobilePanelRatio,
+      filter: "drop-shadow(0 10px 24px rgba(118,41,252,0.25))",
     }}
   >
-    <Box sx={{ display: "flex", alignItems: "center", gap: "14px" }}>
-      <Box
-        sx={{
-          width: 52,
-          height: 52,
-          flexShrink: 0,
-          borderRadius: "14px",
-          display: "grid",
-          placeItems: "center",
-          bgcolor: "rgba(255,255,255,0.18)",
-          border: "1px solid rgba(255,255,255,0.28)",
-        }}
-      >
-        <Icon name={item.icon} size={26} color="#fff" />
-      </Box>
-      <Box>
-        <Typography component="h3" sx={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: 20, lineHeight: 1.25 }}>
-          {item.title}
-        </Typography>
-        <Typography sx={{ fontFamily: "Inter, sans-serif", fontSize: 13, lineHeight: 1.35, opacity: 0.92 }}>
-          {item.panelSubtitle}
-        </Typography>
-      </Box>
-    </Box>
-    <Typography sx={{ fontFamily: "Inter, sans-serif", fontSize: 13, lineHeight: 1.55 }}>
-      {item.description}
-    </Typography>
-    <Box
-      sx={{
-        display: "flex",
-        gap: "10px",
-        overflowX: "auto",
-        pb: "6px",
-        scrollbarWidth: "none",
-        "&::-webkit-scrollbar": { display: "none" },
-      }}
-    >
-      {item.chips.map((chip) => (
-        <Box
-          key={chip.label}
-          sx={{
-            position: "relative",
-            flexShrink: 0,
-            width: 118,
-            aspectRatio: "465 / 404",
-            filter: "drop-shadow(0 4px 8px rgba(60,0,140,0.28))",
-          }}
-        >
-          <Image src={chip.img} alt={chip.label} fill sizes="118px" style={{ objectFit: "contain" }} />
-        </Box>
-      ))}
-    </Box>
+    <Image
+      src={item.mobilePanel}
+      alt={`${item.title} — ${item.panelSubtitle}. ${item.description} ${item.chips
+        .map((c) => c.label)
+        .join(", ")}.`}
+      fill
+      sizes="(max-width: 900px) 100vw, 400px"
+      style={{ objectFit: "contain" }}
+    />
   </Box>
 );
 
