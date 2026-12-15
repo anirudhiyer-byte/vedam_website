@@ -1630,25 +1630,10 @@ export const whyVedamUsps = [
 // `chips[].img` are the same chips cut out for the mobile panel; `label` is for alt text.
 export const vedamAdvantageData = [
   {
-    key: "industry",
-    icon: "building",
-    title: "Industry Immersion",
-    tabSubtitle: "Hackathons & company immersion",
-    panelSubtitle: "Hackathons & company immersion",
-    description:
-      "Experience how tech companies really work, through national level hackathons, company visits and live industry projects.",
-    panel: "/img/whyvedam/panel_industry.webp",
-    chips: [
-      { label: "Hackathons", img: "/img/whyvedam/mchip_hackathons.webp" },
-      { label: "Company Visits", img: "/img/whyvedam/mchip_company-visits.webp" },
-      { label: "Real World teams", img: "/img/whyvedam/mchip_real-world-teams.webp" },
-    ],
-  },
-  {
     key: "venture",
     icon: "rocket",
     title: "Venture Lab",
-    tabSubtitle: "Idea → MVP → paying users → pitch",
+    tabSubtitle: "From idea to → funded startup",
     panelSubtitle: "From idea to → funded startup",
     description:
       "Dedicated founder program where you build an MVP, earn your first paying users and pitch for up to ₹1 Cr in seed fund support.",
@@ -1687,6 +1672,21 @@ export const vedamAdvantageData = [
       { label: "GSoC", img: "/img/whyvedam/mchip_gsoc.webp" },
       { label: "LFX Mentorship", img: "/img/whyvedam/mchip_lfx-mentorship.webp" },
       { label: "Outreachy", img: "/img/whyvedam/mchip_outreachy.webp" },
+    ],
+  },
+  {
+    key: "industry",
+    icon: "building",
+    title: "Industry Immersion",
+    tabSubtitle: "Hackathons & company immersion",
+    panelSubtitle: "Hackathons & company immersion",
+    description:
+      "Experience how tech companies really work, through national level hackathons, company visits and live industry projects.",
+    panel: "/img/whyvedam/panel_industry.webp",
+    chips: [
+      { label: "Hackathons", img: "/img/whyvedam/mchip_hackathons.webp" },
+      { label: "Company Visits", img: "/img/whyvedam/mchip_company-visits.webp" },
+      { label: "Real World teams", img: "/img/whyvedam/mchip_real-world-teams.webp" },
     ],
   },
 ];
