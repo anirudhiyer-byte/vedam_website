@@ -75,8 +75,8 @@ const TabButton = ({ item, active, onClick, mobile }) => (
       px: "16px",
       py: "14px",
       borderRadius: "14px",
-      border: active ? `1px solid ${PURPLE}` : "1px solid transparent",
-      background: active ? activeBg : "#e9dcff",
+      border: active ? `1px solid ${PURPLE}` : "1px solid #ecdcff",
+      background: active ? activeBg : "#f7eeff",
       boxShadow: active ? "2px 2px 20px rgba(118,41,252,0.7)" : "none",
       transition: "background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease",
       "&:hover": { transform: active ? "none" : "translateX(2px)" },
@@ -91,7 +91,7 @@ const TabButton = ({ item, active, onClick, mobile }) => (
         borderRadius: "10px",
         display: "grid",
         placeItems: "center",
-        bgcolor: active ? "#fff" : "rgba(118,41,252,0.28)",
+        bgcolor: active ? "#fff" : "#e2cbff",
       }}
     >
       <Icon name={item.icon} size={18} color={active ? PURPLE : "#fff"} />
@@ -103,7 +103,7 @@ const TabButton = ({ item, active, onClick, mobile }) => (
         {item.title}
       </Typography>
       <Typography
-        sx={{ fontFamily: "Inter, sans-serif", fontSize: 12, lineHeight: 1.35, color: active ? "#fffefe" : "#d0a1ff" }}
+        sx={{ fontFamily: "Inter, sans-serif", fontSize: 12, lineHeight: 1.35, color: active ? "#fffefe" : "#cfa6fb" }}
       >
         {item.tabSubtitle}
       </Typography>
@@ -125,145 +125,101 @@ const TabButton = ({ item, active, onClick, mobile }) => (
   </Box>
 );
 
-// Decorative diagonal bars + glow used on the dark detail panel.
-const PanelDecor = () => (
-  <>
-    <Box
-      sx={{
-        position: "absolute",
-        inset: 0,
-        pointerEvents: "none",
-        background:
-          "radial-gradient(70% 90% at 78% 8%, rgba(118,41,252,0.55) 0%, rgba(118,41,252,0) 70%)",
-      }}
-    />
-    <Box
-      sx={{
-        position: "absolute",
-        right: -70,
-        bottom: -150,
-        width: 52,
-        height: 330,
-        bgcolor: PURPLE,
-        transform: "rotate(38.65deg)",
-        pointerEvents: "none",
-      }}
-    />
-    <Box
-      sx={{
-        position: "absolute",
-        right: -20,
-        bottom: -120,
-        width: 46,
-        height: 330,
-        bgcolor: "rgba(118,41,252,0.25)",
-        transform: "rotate(38.65deg)",
-        pointerEvents: "none",
-      }}
-    />
-  </>
-);
+const panelGradient =
+  "linear-gradient(180deg, #c28ffa 0%, #b06bfb 22%, #9a3dfe 50%, #8f22ff 78%, #8b1aff 100%)";
 
-const Chips = ({ chips, mobile }) => (
-  <Box
-    sx={{
-      position: "relative",
-      display: "flex",
-      gap: mobile ? "8.8px" : "19px",
-      overflowX: mobile ? "auto" : "visible",
-      scrollbarWidth: "none",
-      "&::-webkit-scrollbar": { display: "none" },
-    }}
-  >
-    {chips.map((chip) => (
-      <Box
-        key={chip.label}
-        sx={{
-          position: "relative",
-          flexShrink: 0,
-          width: mobile ? 97 : 155,
-          aspectRatio: "465 / 423",
-        }}
-      >
-        <Image
-          src={chip.img}
-          alt={chip.label}
-          fill
-          sizes={mobile ? "97px" : "155px"}
-          style={{ objectFit: "contain" }}
-        />
-      </Box>
-    ))}
-  </Box>
-);
-
+// Desktop detail panel: finished graphic (title, text and chips baked in).
 const DesktopPanel = ({ item }) => (
   <Box
+    key={item.key}
     sx={{
       position: "relative",
-      overflow: "hidden",
-      bgcolor: "#201a37",
-      border: `1px solid ${PURPLE}`,
-      borderRadius: "20px",
-      boxShadow: "0 0 10px rgba(118,41,252,0.7)",
-      p: "38px 38px 34px",
-      minHeight: 413,
-      color: "#fff",
+      width: "100%",
+      aspectRatio: "1752 / 1236",
+      filter: "drop-shadow(0 10px 24px rgba(118,41,252,0.25))",
+      animation: "vaFade 0.3s ease",
+      "@keyframes vaFade": { from: { opacity: 0 }, to: { opacity: 1 } },
     }}
   >
-    <PanelDecor />
-    <Box sx={{ position: "relative", display: "flex", flexDirection: "column", gap: "24px" }}>
-      <Box sx={{ display: "flex", alignItems: "center", gap: "16px", mt: "8px" }}>
-        <Box
-          sx={{
-            width: 56,
-            height: 56,
-            flexShrink: 0,
-            borderRadius: "14px",
-            display: "grid",
-            placeItems: "center",
-            bgcolor: "rgba(118,41,252,0.39)",
-          }}
-        >
-          <Icon name={item.icon} size={29} color="#fff" />
-        </Box>
-        <Box>
-          <Typography component="h3" sx={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: 22, lineHeight: 1.35 }}>
-            {item.title}
-          </Typography>
-          <Typography sx={{ fontFamily: "Inter, sans-serif", fontSize: 14, lineHeight: 1.35 }}>
-            {item.panelSubtitle}
-          </Typography>
-        </Box>
-      </Box>
-      <Typography sx={{ fontFamily: "Inter, sans-serif", fontSize: 14, lineHeight: 1.35, maxWidth: 540, minHeight: 57 }}>
-        {item.description}
-      </Typography>
-      <Chips chips={item.chips} />
-    </Box>
+    <Image
+      src={item.panel}
+      alt={`${item.title} — ${item.panelSubtitle}. ${item.description} ${item.chips
+        .map((c) => c.label)
+        .join(", ")}.`}
+      fill
+      sizes="(max-width: 1536px) 62vw, 900px"
+      style={{ objectFit: "contain" }}
+    />
   </Box>
 );
 
+// Mobile panel: same look as the desktop panel, built with live text so it
+// stays readable on small screens. Chips are the same graphics, cut out.
 const MobilePanel = ({ item }) => (
   <Box
     sx={{
-      position: "relative",
-      overflow: "hidden",
-      bgcolor: "#201a37",
-      border: `1px solid ${PURPLE}`,
-      borderRadius: "20px",
-      p: "20px 20px 22px",
+      borderRadius: "24px",
+      background: panelGradient,
+      p: "20px 18px 22px",
       color: "#fff",
       display: "flex",
       flexDirection: "column",
-      gap: "14px",
+      gap: "16px",
+      boxShadow: "0 10px 24px rgba(118,41,252,0.25)",
     }}
   >
-    <PanelDecor />
-    <Typography sx={{ position: "relative", fontFamily: "Inter, sans-serif", fontSize: 12, lineHeight: "21px" }}>
+    <Box sx={{ display: "flex", alignItems: "center", gap: "14px" }}>
+      <Box
+        sx={{
+          width: 52,
+          height: 52,
+          flexShrink: 0,
+          borderRadius: "14px",
+          display: "grid",
+          placeItems: "center",
+          bgcolor: "rgba(255,255,255,0.18)",
+          border: "1px solid rgba(255,255,255,0.28)",
+        }}
+      >
+        <Icon name={item.icon} size={26} color="#fff" />
+      </Box>
+      <Box>
+        <Typography component="h3" sx={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: 20, lineHeight: 1.25 }}>
+          {item.title}
+        </Typography>
+        <Typography sx={{ fontFamily: "Inter, sans-serif", fontSize: 13, lineHeight: 1.35, opacity: 0.92 }}>
+          {item.panelSubtitle}
+        </Typography>
+      </Box>
+    </Box>
+    <Typography sx={{ fontFamily: "Inter, sans-serif", fontSize: 13, lineHeight: 1.55 }}>
       {item.description}
     </Typography>
-    <Chips chips={item.chips} mobile />
+    <Box
+      sx={{
+        display: "flex",
+        gap: "10px",
+        overflowX: "auto",
+        pb: "6px",
+        scrollbarWidth: "none",
+        "&::-webkit-scrollbar": { display: "none" },
+      }}
+    >
+      {item.chips.map((chip) => (
+        <Box
+          key={chip.label}
+          sx={{
+            position: "relative",
+            flexShrink: 0,
+            width: 118,
+            aspectRatio: "465 / 404",
+            filter: "drop-shadow(0 4px 8px rgba(60,0,140,0.28))",
+          }}
+        >
+          <Image src={chip.img} alt={chip.label} fill sizes="118px" style={{ objectFit: "contain" }} />
+        </Box>
+      ))}
+    </Box>
   </Box>
 );
 
@@ -278,17 +234,17 @@ export const VedamAdvantage = () => {
       <Box
         sx={{
           display: { xs: "none", md: "grid" },
-          gridTemplateColumns: "minmax(300px, 354px) 1fr",
+          gridTemplateColumns: "minmax(300px, 0.6fr) 1fr",
           columnGap: "40px",
-          alignItems: "start",
+          alignItems: "center",
         }}
       >
-        <Box sx={{ display: "flex", flexDirection: "column", gap: "14px", mt: "56px" }}>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           {vedamAdvantageData.map((item, i) => (
             <TabButton key={item.key} item={item} active={(openIdx ?? 0) === i} onClick={() => setOpenIdx(i)} />
           ))}
         </Box>
-        <DesktopPanel item={desktopItem} />
+        <DesktopPanel key={desktopItem.key} item={desktopItem} />
       </Box>
 
       {/* Mobile: accordion */}
