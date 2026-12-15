@@ -5,20 +5,15 @@ import Image from "next/image";
 import { whyVedamUsps } from "@/constants/data";
 
 // Why Vedam — four USP cards. Each card is a finished graphic
-// (icon + title + subtitle baked in). 4 across on desktop; on mobile the
-// text inside the graphic is too small for a 2x2 grid, so the cards sit in a
-// swipeable row instead.
+// (icon + title + subtitle baked in). 4 across on desktop, 2x2 on mobile.
+// Mobile uses `mobileImg` when set, otherwise falls back to the desktop graphic.
 const WhyVedam = () => (
   <Box
     sx={{
       width: "100%",
-      display: { xs: "flex", md: "grid" },
-      gridTemplateColumns: { md: "repeat(4, 1fr)" },
+      display: "grid",
+      gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" },
       gap: { xs: "12px", md: "16px" },
-      overflowX: { xs: "auto", md: "visible" },
-      scrollSnapType: { xs: "x mandatory", md: "none" },
-      scrollbarWidth: "none",
-      "&::-webkit-scrollbar": { display: "none" },
     }}
   >
     {whyVedamUsps.map((item) => (
@@ -26,20 +21,29 @@ const WhyVedam = () => (
         key={item.key}
         sx={{
           position: "relative",
-          flexShrink: 0,
-          width: { xs: "72%", md: "100%" },
-          scrollSnapAlign: "start",
-          aspectRatio: "750 / 690",
-          filter: { xs: "none", md: "drop-shadow(0 6px 14px rgba(118,41,252,0.18))" },
+          width: "100%",
+          aspectRatio: { xs: "507 / 492", md: "750 / 690" },
+          filter: "drop-shadow(0 6px 14px rgba(118,41,252,0.18))",
         }}
       >
-        <Image
-          src={item.img}
-          alt={`${item.title} — ${item.subtitle}`}
-          fill
-          sizes="(max-width: 900px) 72vw, (max-width: 1536px) 25vw, 360px"
-          style={{ objectFit: "cover" }}
-        />
+        <Box sx={{ display: { xs: "none", md: "block" }, position: "absolute", inset: 0 }}>
+          <Image
+            src={item.img}
+            alt={`${item.title} — ${item.subtitle}`}
+            fill
+            sizes="(max-width: 1536px) 25vw, 360px"
+            style={{ objectFit: "cover" }}
+          />
+        </Box>
+        <Box sx={{ display: { xs: "block", md: "none" }, position: "absolute", inset: 0 }}>
+          <Image
+            src={item.mobileImg || item.img}
+            alt={`${item.title} — ${item.subtitle}`}
+            fill
+            sizes="50vw"
+            style={{ objectFit: "cover" }}
+          />
+        </Box>
       </Box>
     ))}
   </Box>
