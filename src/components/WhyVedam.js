@@ -2,80 +2,47 @@
 import React from "react";
 import { Box } from "@mui/material";
 import Image from "next/image";
-import { detailsData } from "@/constants/data";
+import { whyVedamUsps } from "@/constants/data";
 
-// Desktop placement for the four small cards (2×2 block on the left).
-// The featured card sits in column 3 and spans both rows; the mentor
-// banner sits in row 3 spanning the two small-card columns.
-const smallPos = [
-  { gridColumn: "1", gridRow: "1" },
-  { gridColumn: "2", gridRow: "1" },
-  { gridColumn: "1", gridRow: "2" },
-  { gridColumn: "2", gridRow: "2" },
-];
-
-const WhyVedam = ({ data }) => {
-  const dataArr = data ? data : detailsData;
-
-  const gridItems = dataArr.slice(0, 4);
-  const featuredItem = dataArr[4];
-
-  return (
-    <Box
-      sx={{
-        // Full width — right edge lines up with the campus cards above.
-        width: "100%",
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr 1fr", md: "1fr 1fr 1.4fr" },
-        gap: "16px",
-      }}
-    >
-      {gridItems.map((item, index) => (
-        <Box
-          key={`why-${index}`}
-          sx={{
-            position: "relative",
-            width: "100%",
-            aspectRatio: "1160 / 1005",
-            borderRadius: "16px",
-            overflow: "hidden",
-            gridColumn: { md: smallPos[index].gridColumn },
-            gridRow: { md: smallPos[index].gridRow },
-          }}
-        >
-          <Image
-            src={item.img}
-            alt={`${item.title} — ${item.description}`}
-            fill
-            sizes="(max-width: 900px) 100vw, 260px"
-            style={{ objectFit: "cover" }}
-          />
-        </Box>
-      ))}
-
-      {featuredItem && (
-        <Box
-          sx={{
-            position: "relative",
-            width: "100%",
-            aspectRatio: { xs: "1660 / 2065", md: "auto" },
-            borderRadius: "16px",
-            overflow: "hidden",
-            gridColumn: { xs: "1 / -1", md: "3" },
-            gridRow: { md: "1 / span 2" },
-          }}
-        >
-          <Image
-            src={featuredItem.img}
-            alt={`${featuredItem.title} — ${featuredItem.description}`}
-            fill
-            sizes="(max-width: 900px) 100vw, 400px"
-            style={{ objectFit: "cover" }}
-          />
-        </Box>
-      )}
-    </Box>
-  );
-};
+// Why Vedam — four USP cards. Each card is a finished graphic
+// (icon + title + subtitle baked in). 4 across on desktop; on mobile the
+// text inside the graphic is too small for a 2x2 grid, so the cards sit in a
+// swipeable row instead.
+const WhyVedam = () => (
+  <Box
+    sx={{
+      width: "100%",
+      display: { xs: "flex", md: "grid" },
+      gridTemplateColumns: { md: "repeat(4, 1fr)" },
+      gap: { xs: "12px", md: "16px" },
+      overflowX: { xs: "auto", md: "visible" },
+      scrollSnapType: { xs: "x mandatory", md: "none" },
+      scrollbarWidth: "none",
+      "&::-webkit-scrollbar": { display: "none" },
+    }}
+  >
+    {whyVedamUsps.map((item) => (
+      <Box
+        key={item.key}
+        sx={{
+          position: "relative",
+          flexShrink: 0,
+          width: { xs: "72%", md: "100%" },
+          scrollSnapAlign: "start",
+          aspectRatio: "750 / 690",
+          filter: { xs: "none", md: "drop-shadow(0 6px 14px rgba(118,41,252,0.18))" },
+        }}
+      >
+        <Image
+          src={item.img}
+          alt={`${item.title} — ${item.subtitle}`}
+          fill
+          sizes="(max-width: 900px) 72vw, (max-width: 1536px) 25vw, 360px"
+          style={{ objectFit: "cover" }}
+        />
+      </Box>
+    ))}
+  </Box>
+);
 
 export default WhyVedam;

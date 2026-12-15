@@ -85,6 +85,10 @@ const LearnFrom = dynamic(
   () => import("@/components/home/LearnFrom").then((m) => m.LearnFrom),
   { loading: () => <SectionSkeleton height={320} />, ssr: false }
 );
+const VedamAdvantage = dynamic(
+  () => import("@/components/home/VedamAdvantage").then((m) => m.VedamAdvantage),
+  { loading: () => <SectionSkeleton height={560} /> }
+);
 const VedamVs = dynamic(
   () => import("@/components/home/VedamVs").then((m) => m.VedamVs),
   { loading: () => <SectionSkeleton height={320} />, ssr: false }
@@ -243,6 +247,15 @@ const Home = () => {
       title: homeScreenData.whyVedam.title,
       subtitle: homeScreenData.whyVedam.subtitle,
       render: () => <WhyVedam />,
+    },
+    {
+      id: "vedam-advantage",
+      subtitle: "Vedam Advantage",
+      render: () => (
+        <LazySection fallbackHeight={560}>
+          <VedamAdvantage />
+        </LazySection>
+      ),
     },
   ];
 
