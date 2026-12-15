@@ -150,16 +150,6 @@ export const instructorData = [
     linkedIn: "https://www.linkedin.com/in/kk-engineer/",
   },
   {
-    imageUrl: "/img/instructors/Aman_Instructor.webp",
-    name: "Aman Kumar",
-    logo: "/img/instructors/Microsoft_Logo.webp",
-    designation: "SDE at Apple",
-    info: "Ex-Microsoft",
-    college: "B.Tech. from DTU (formely DCE)",
-    linkedIn: "https://www.linkedin.com/in/aman5898/",
-    isGoogle: true
-  },
-  {
     imageUrl: "/img/instructors/Pankaj_New.webp",
     name: "Pankaj Kumar",
     logo: "/img/instructors/birdeye.webp",
@@ -170,13 +160,22 @@ export const instructorData = [
       "https://www.linkedin.com/in/gargpk",
   },
   {
-    imageUrl: "/img/instructors/Prasanna_New.webp",
-    name: "Prasanna Swain",
-    logo: "/img/instructors/pollard_banknote.webp",
-    designation: "Frontend Lead at Vedam",
-    info: "Ex-Pollard Banknote",
+    imageUrl: "/img/instructors/Aman_Instructor.webp",
+    name: "Aman Kumar",
+    logo: "/img/instructors/Microsoft_Logo.webp",
+    designation: "SDE at Apple",
+    info: "Ex-Microsoft",
     college: "B.Tech. from DTU (formely DCE)",
-    linkedIn: "https://www.linkedin.com/in/prasanna-swain/",
+    linkedIn: "https://www.linkedin.com/in/aman5898/",
+    isGoogle: true
+  },
+  {
+    imageUrl: "/img/instructors/Abhishek_Goel.webp",
+    name: "Abhishek Goel",
+    logo: "/img/instructors/fynd.webp",
+    designation: "Senior Software Engineer",
+    info: "Fynd",
+    linkedIn: "https://www.linkedin.com/in/goelabhishek694/",
   },
   {
     imageUrl: "/img/instructors/Jasbir_Instructor.webp",
@@ -1533,7 +1532,7 @@ export const faqsScreenData = [
         id: 40,
         title: "What is the fees structure of the program?",
         description:
-          "The four-year course fee for the 2027 intake is ₹18,50,000 at the Pune campus (Ajeenkya DY Patil University) and ₹18,00,000 at the Gurugram campus (Sushant University), excluding hostel and mess charges. For the full semester-wise breakdown of fees and financing options, please visit our official admissions page: https://vedam.org/admission",
+          "The four-year course fee for the 2025-26 intake was ₹18,50,000 at the Pune campus (Ajeenkya DY Patil University) and ₹18,00,000 at the Gurugram campus (Sushant University), excluding hostel and mess charges. For the full semester-wise breakdown of fees and financing options, please visit our official admissions page: https://vedam.org/admission. Please note that the fee structure for 2026-27 session will be updated soon.",
       },
       {
         id: 41,

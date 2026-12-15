@@ -64,6 +64,24 @@ export const Speaker = () => {
     // YouTube video data
     const speakerVideos = [
         {
+            id: 6,
+            thumbnail: isMobile ? "/img/speaker/talk_utpal.webp" : "/img/speaker/talk_utpal_desktop.webp",
+            ratio: isMobile ? 1.5 : 1320 / 900,
+            videoUrl: "https://youtu.be/f1S5Qg0Px0c?si=tAbxhM-1PdJLPNbD"
+        },
+        {
+            id: 7,
+            thumbnail: isMobile ? "/img/speaker/talk_vivek.webp" : "/img/speaker/talk_vivek_desktop.webp",
+            ratio: isMobile ? 1.5 : 1320 / 900,
+            videoUrl: "https://youtu.be/7OzjUsX-Res?si=QCcF23XVgACny0vu"
+        },
+        {
+            id: 8,
+            thumbnail: isMobile ? "/img/speaker/talk_saumya.webp" : "/img/speaker/talk_saumya_desktop.webp",
+            ratio: isMobile ? 1.5 : 1320 / 900,
+            videoUrl: "https://youtu.be/SawRQaJEIPg?si=aU3SNFISRwxURJlc"
+        },
+        {
             id: 1,
             thumbnail: isMobile ? "/img/speaker/speaker1_mob.webp" : "/img/speaker/speaker1.webp",
             videoUrl: "https://youtu.be/C1WADUPpx98?si=obOLIeGiFlo4KG6n"
@@ -198,7 +216,7 @@ export const Speaker = () => {
                                 key={video.id}
                                 sx={{
                                     minWidth: isMobile ? "280px" : "420px",
-                                    height: isMobile ? "210px" : "300px",
+                                    height: video.ratio ? `${Math.round((isMobile ? 280 : 420) / video.ratio)}px` : isMobile ? "210px" : "300px",
                                     borderRadius: "16px",
                                     overflow: "hidden",
                                     position: "relative",

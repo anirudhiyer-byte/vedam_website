@@ -445,6 +445,7 @@ function OutcomesVideoSection({ section }) {
                     {section.videos.map((video) => {
                         const embedUrl = getYouTubeEmbedUrl(video.videoUrl);
                         const thumbnail = getYouTubeThumbnailUrl(video);
+                        const thumbnailMobile = video.thumbnailMobile ?? thumbnail;
                         const isActive = activeVideo === video.id;
 
                         return (
@@ -487,7 +488,10 @@ function OutcomesVideoSection({ section }) {
                                             p: 0,
                                             cursor: "pointer",
                                             position: "relative",
-                                            backgroundImage: `url(${thumbnail})`,
+                                            backgroundImage: {
+                                                xs: `url(${thumbnailMobile})`,
+                                                md: `url(${thumbnail})`,
+                                            },
                                             backgroundSize: "cover",
                                             backgroundPosition: "center",
                                             backgroundRepeat: "no-repeat",
