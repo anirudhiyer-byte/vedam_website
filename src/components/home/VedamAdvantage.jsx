@@ -133,7 +133,7 @@ const DesktopPanel = ({ item }) => (
     sx={{
       position: "relative",
       width: "100%",
-      aspectRatio: "1752 / 1236",
+      aspectRatio: "1875 / 1236",
       filter: "drop-shadow(0 10px 24px rgba(118,41,252,0.25))",
       animation: "vaFade 0.3s ease",
       "@keyframes vaFade": { from: { opacity: 0 }, to: { opacity: 1 } },
@@ -145,7 +145,7 @@ const DesktopPanel = ({ item }) => (
         .map((c) => c.label)
         .join(", ")}.`}
       fill
-      sizes="(max-width: 1536px) 62vw, 900px"
+      sizes="(max-width: 1536px) 60vw, 940px"
       style={{ objectFit: "contain" }}
     />
   </Box>
@@ -184,8 +184,8 @@ export const VedamAdvantage = () => {
       <Box
         sx={{
           display: { xs: "none", md: "grid" },
-          gridTemplateColumns: "minmax(300px, 0.6fr) 1fr",
-          columnGap: "40px",
+          gridTemplateColumns: "minmax(300px, 0.565fr) 1fr",
+          columnGap: "5%",
           alignItems: "center",
         }}
       >
