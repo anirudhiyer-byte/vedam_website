@@ -13,7 +13,7 @@ export const placementConfig = {
         titleHighlight: "Powered by Vedam",
         subtitle: "Proven Placement & Tech Expertise for Global Outcomes",
         videoId: "_ovyl2ZkLdQ",
-        videoThumbnail: "/img/placement/placement_page_landing.png",
+        videoThumbnail: "/img/placement/placement_page_landing.webp",
     },
 
     // ── PLACEMENT EXPERTISE ───────────────────────────────────────────────────
