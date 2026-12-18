@@ -64,6 +64,12 @@ export const Speaker = () => {
     // YouTube video data
     const speakerVideos = [
         {
+            id: 9,
+            thumbnail: "/img/speaker/talk_vinod.webp",
+            ratio: 840 / 560,
+            videoUrl: "https://youtu.be/woL027FQVZk?si=pysdOkFIFD-aTpZe"
+        },
+        {
             id: 6,
             thumbnail: isMobile ? "/img/speaker/talk_utpal.webp" : "/img/speaker/talk_utpal_desktop.webp",
             ratio: isMobile ? 1.5 : 1320 / 900,
@@ -80,12 +86,6 @@ export const Speaker = () => {
             thumbnail: isMobile ? "/img/speaker/talk_saumya.webp" : "/img/speaker/talk_saumya_desktop.webp",
             ratio: isMobile ? 1.5 : 1320 / 900,
             videoUrl: "https://youtu.be/SawRQaJEIPg?si=aU3SNFISRwxURJlc"
-        },
-        {
-            id: 9,
-            thumbnail: "/img/speaker/talk_vinod.webp",
-            ratio: 840 / 560,
-            videoUrl: "https://youtu.be/woL027FQVZk?si=pysdOkFIFD-aTpZe"
         },
         {
             id: 1,
