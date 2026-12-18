@@ -11,7 +11,7 @@ export const ScholarshipTerms = () => (
       color: "#475467",
     }}
   >
-    All scholarships apply to tuition fees only (hostel and mess excluded). To retain a scholarship, you must maintain at least 75% attendance and 75% marks each year.
+    All scholarships apply to Course fees only (hostel and mess excluded). To retain a scholarship, you must maintain at least 75% attendance and 75% marks each year.
   </Typography>
 );
 
