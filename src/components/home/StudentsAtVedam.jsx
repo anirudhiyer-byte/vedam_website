@@ -13,10 +13,10 @@ const titleGradient = "linear-gradient(90deg, #FB7F05 0%, #6C10BC 42.11%)";
 const slides = [
     {
         title: "Real Outcomes from 1st Year",
-        src: "/img/studentSuccess/outcome_home_internships_card.webp",
-        alt: "Vedam first-year students secured 8+ paid internships",
-        width: 5190,
-        height: 1955,
+        src: "/img/studentSuccess/outcome_home_internships_card_v2.webp",
+        alt: "Vedam first-year students secured 9+ paid internships",
+        width: 4152,
+        height: 1564,
     },
     {
         title: "Global Outcomes in 1st Year",
