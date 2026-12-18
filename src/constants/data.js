@@ -1551,7 +1551,7 @@ export const faqsScreenData = [
         id: 43,
         title: "Are the Scholarship applicable on the Hostel fees as well?",
         description:
-          "The scholarship is applicable on tuition fees only. Hostel and mess fees are not included in the scholarship.",
+          "The scholarship is applicable on Course fees only. Hostel and mess fees are not included in the scholarship.",
       },
       {
         id: 44,
