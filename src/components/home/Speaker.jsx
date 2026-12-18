@@ -82,6 +82,12 @@ export const Speaker = () => {
             videoUrl: "https://youtu.be/SawRQaJEIPg?si=aU3SNFISRwxURJlc"
         },
         {
+            id: 9,
+            thumbnail: "/img/speaker/talk_vinod.webp",
+            ratio: 840 / 560,
+            videoUrl: "https://youtu.be/woL027FQVZk?si=pysdOkFIFD-aTpZe"
+        },
+        {
             id: 1,
             thumbnail: isMobile ? "/img/speaker/speaker1_mob.webp" : "/img/speaker/speaker1.webp",
             videoUrl: "https://youtu.be/C1WADUPpx98?si=obOLIeGiFlo4KG6n"
