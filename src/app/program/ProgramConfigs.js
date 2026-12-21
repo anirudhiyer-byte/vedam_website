@@ -126,7 +126,7 @@ export const gurugramConfig = {
 
     fees: {
         // Course Fee Structure 2027–2031 (Sushant University Gurugram)
-        // Each entry: [Upskilling Fee (Vedam), Tuition Fee (University), Total Payable]. Seat Blocking Fee is Sem 1 only.
+        // Each entry: [Upskilling Fee, Tuition Fee, Total Payable]. Seat Blocking Fee is Sem 1 only.
         semesterFees: [
             ["₹1,19,813", "₹1,00,000", "₹2,69,813"],
             ["₹89,099", "₹1,34,500", "₹2,23,599"],
@@ -139,18 +139,18 @@ export const gurugramConfig = {
         ].map(([upskilling, tuition, total], i) => ({
             sem: `Sem ${i + 1}`,
             rows: [
-                ...(i === 0 ? [{ label: "Seat Blocking Fee (Vedam)", value: "₹50,000" }] : []),
-                { label: "Upskilling Fee (Vedam)", value: upskilling },
-                { label: "Tuition Fee (University)", value: tuition },
+                ...(i === 0 ? [{ label: "Seat Blocking Fee", value: "₹50,000" }] : []),
+                { label: "Upskilling Fee", value: upskilling },
+                { label: "Tuition Fee", value: tuition },
             ],
             total,
         })),
         feeData: {
             headers: ["Fees Component", "Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6", "Sem 7", "Sem 8", "Total"],
             rows: [
-                { label: "Seat Blocking Fee (Vedam)", values: ["₹50,000", "–", "–", "–", "–", "–", "–", "–", "₹50,000"] },
-                { label: "Upskilling Fee (Vedam)", values: ["₹1,19,813", "₹89,099", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹7,43,500"] },
-                { label: "Tuition Fee (University)", values: ["₹1,00,000", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹10,41,500"] },
+                { label: "Seat Blocking Fee", values: ["₹50,000", "–", "–", "–", "–", "–", "–", "–", "₹50,000"] },
+                { label: "Upskilling Fee", values: ["₹1,19,813", "₹89,099", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹7,43,500"] },
+                { label: "Tuition Fee", values: ["₹1,00,000", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹10,41,500"] },
             ],
             totals: ["₹2,69,813", "₹2,23,599", "₹2,23,598", "₹2,23,598", "₹2,23,598", "₹2,23,598", "₹2,23,598", "₹2,23,598", "₹18,35,000"],
         },
@@ -404,7 +404,7 @@ export const puneConfig = {
 
     fees: {
         // Course Fee Structure 2027–2031 (ADYPU Pune)
-        // Each entry: [Upskilling Fee (Vedam), Tuition Fee (University), Total Payable]. Seat Blocking Fee is Semester 1 only.
+        // Each entry: [Upskilling Fee, Tuition Fee, Total Payable]. Seat Blocking Fee is Semester 1 only.
         semesterFees: [
             ["₹1,06,250", "₹1,50,000", "₹3,06,250"],
             ["₹75,536", "₹1,50,000", "₹2,25,536"],
@@ -417,18 +417,18 @@ export const puneConfig = {
         ].map(([upskilling, tuition, total], i) => ({
             sem: `Semester ${i + 1}`,
             rows: [
-                ...(i === 0 ? [{ label: "Seat Blocking Fee (Vedam)", value: "₹50,000" }] : []),
-                { label: "Upskilling Fee (Vedam)", value: upskilling },
-                { label: "Tuition Fee (University)", value: tuition },
+                ...(i === 0 ? [{ label: "Seat Blocking Fee", value: "₹50,000" }] : []),
+                { label: "Upskilling Fee", value: upskilling },
+                { label: "Tuition Fee", value: tuition },
             ],
             total,
         })),
         feeData: {
             headers: ["Fees Component", "Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6", "Sem 7", "Sem 8", "Total"],
             rows: [
-                { label: "Seat Blocking Fee (Vedam)", values: ["50,000", "–", "–", "–", "–", "–", "–", "–", "50,000"] },
-                { label: "Upskilling Fee (Vedam)", values: ["1,06,250", "75,536", "75,536", "75,536", "75,536", "75,536", "75,535", "75,535", "6,35,000"] },
-                { label: "Tuition Fee (University)", values: ["1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "12,00,000"] },
+                { label: "Seat Blocking Fee", values: ["50,000", "–", "–", "–", "–", "–", "–", "–", "50,000"] },
+                { label: "Upskilling Fee", values: ["1,06,250", "75,536", "75,536", "75,536", "75,536", "75,536", "75,535", "75,535", "6,35,000"] },
+                { label: "Tuition Fee", values: ["1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "12,00,000"] },
             ],
             totals: ["3,06,250", "2,25,536", "2,25,536", "2,25,536", "2,25,536", "2,25,536", "2,25,535", "2,25,535", "18,85,000"],
         },
