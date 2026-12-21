@@ -907,7 +907,7 @@ export default function ProgramPage({ config }) {
                 ))}
                 <Box sx={{ display: "grid", gridTemplateColumns: "2fr repeat(9, 1fr)", borderTop: "0.5px solid rgba(30,30,30,0.2)" }}>
                   <Box sx={{ bgcolor: "#BA6BFF", p: "10px", pl: "20px", borderRight: "0.5px solid rgba(0,0,0,0.1)", minWidth: "210px" }}>
-                    <Typography sx={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "12px", color: "#1E1E1E", letterSpacing: "-0.24px" }}>Payable Course Fee</Typography>
+                    <Typography sx={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "12px", color: "#1E1E1E", letterSpacing: "-0.24px" }}>Total Payable Course Fee</Typography>
                   </Box>
                   {fees.feeData.totals.map((v, i) => (
                     <Box key={i} sx={{ bgcolor: "#BA6BFF", p: "10px", textAlign: "center", borderRight: i < fees.feeData.totals.length - 1 ? "0.5px solid rgba(0,0,0,0.1)" : "none" }}>

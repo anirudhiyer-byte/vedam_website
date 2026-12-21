@@ -125,35 +125,34 @@ export const gurugramConfig = {
     },
 
     fees: {
+        // Course Fee Structure 2027–2031 (Sushant University Gurugram)
+        // Each entry: [Upskilling Fee, Tuition Fee, Total Payable]. Seat Blocking Fee is Sem 1 only.
         semesterFees: [
-            {
-                sem: "Sem 1",
-                rows: [
-                    { label: "Seat Block Fees", value: "₹50,000" },
-                    { label: "Security Deposit (Refundable)", value: "₹30,000" },
-                    { label: "Upskilling Fee", value: "₹84,813" },
-                    { label: "Tuition Fee", value: "₹1,00,000" },
-                ],
-                total: "₹2,64,813",
-            },
-            ...["2", "3", "4", "5", "6", "7", "8"].map((n) => ({
-                sem: `Sem ${n}`,
-                rows: [
-                    { label: "Upskilling Fee", value: n === "8" ? "–" : "₹84,813" },
-                    { label: "Tuition Fee", value: n === "8" ? "–" : "₹1,34,500" },
-                ],
-                total: n === "8" ? "–" : "₹2,19,313",
-            })),
-        ],
+            ["₹1,19,813", "₹1,00,000", "₹2,69,813"],
+            ["₹89,099", "₹1,34,500", "₹2,23,599"],
+            ["₹89,098", "₹1,34,500", "₹2,23,598"],
+            ["₹89,098", "₹1,34,500", "₹2,23,598"],
+            ["₹89,098", "₹1,34,500", "₹2,23,598"],
+            ["₹89,098", "₹1,34,500", "₹2,23,598"],
+            ["₹89,098", "₹1,34,500", "₹2,23,598"],
+            ["₹89,098", "₹1,34,500", "₹2,23,598"],
+        ].map(([upskilling, tuition, total], i) => ({
+            sem: `Sem ${i + 1}`,
+            rows: [
+                ...(i === 0 ? [{ label: "Seat Blocking Fee", value: "₹50,000" }] : []),
+                { label: "Upskilling Fee", value: upskilling },
+                { label: "Tuition Fee", value: tuition },
+            ],
+            total,
+        })),
         feeData: {
             headers: ["Fees Component", "Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6", "Sem 7", "Sem 8", "Total"],
             rows: [
-                { label: "Seat Block Fees", values: ["₹50,000", "–", "–", "–", "–", "–", "–", "–", "₹50,000"] },
-                { label: "Security Deposit (Refundable)", values: ["₹30,000", "–", "–", "–", "–", "–", "–", "–", "₹30,000"] },
-                { label: "Upskilling Fee", values: ["₹84,813", "₹84,813", "₹84,813", "₹84,813", "₹84,813", "₹84,813", "₹84,813", "₹84,813", "₹6,78,500"] },
+                { label: "Seat Blocking Fee", values: ["₹50,000", "–", "–", "–", "–", "–", "–", "–", "₹50,000"] },
+                { label: "Upskilling Fee", values: ["₹1,19,813", "₹89,099", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹89,098", "₹7,43,500"] },
                 { label: "Tuition Fee", values: ["₹1,00,000", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹1,34,500", "₹10,41,500"] },
             ],
-            totals: ["₹2,64,813", "₹2,19,313", "₹2,19,313", "₹2,19,313", "₹2,19,313", "₹2,19,313", "₹2,19,313", "₹2,19,313", "₹18,00,000"],
+            totals: ["₹2,69,813", "₹2,23,599", "₹2,23,598", "₹2,23,598", "₹2,23,598", "₹2,23,598", "₹2,23,598", "₹2,23,598", "₹18,35,000"],
         },
         feeNotes: [
             "This fee is for the 2026-27 session, updated fee for the 2027-28 session will be updated soon.",
@@ -161,7 +160,7 @@ export const gurugramConfig = {
             "Hostel and mess services are available on the Sushant University campus, subject to availability and offered on a first-come, first-served basis.",
             "The following are additional fees payable directly to the University, over and above the course fee. These include One-time component of Admission Fee (₹45,000) and Application Fee (₹1,500); the Examination Fee is ₹4,000 per semester.",
         ],
-        totalCourseFee: "₹18,00,000",
+        totalCourseFee: "₹18,35,000",
         hostelFees: {
             hostelTypes: [
                 {
@@ -404,38 +403,34 @@ export const puneConfig = {
     },
 
     fees: {
+        // Course Fee Structure 2027–2031 (ADYPU Pune)
+        // Each entry: [Upskilling Fee, Tuition Fee, Total Payable]. Seat Blocking Fee is Semester 1 only.
         semesterFees: [
-            {
-                sem: "Semester 1",
-                rows: [
-                    { label: "Seat Block Fee", value: "₹50,000" },
-                    { label: "Security Deposit (Refundable)", value: "₹30,000" },
-                    { label: "Upskilling Fee", value: "₹71,250" },
-                    { label: "Sub Total", value: "₹1,51,250", isSubTotal: true },
-                    { label: "Tuition Fee", value: "₹1,50,000" },
-                ],
-                total: "₹3,01,250",
-            },
-            ...["2", "3", "4", "5", "6", "7", "8"].map((n) => ({
-                sem: `Semester ${n}`,
-                rows: [
-                    { label: "Upskilling Fee", value: "₹71,250" },
-                    { label: "Sub Total", value: "₹71,250", isSubTotal: true },
-                    { label: "Tuition Fee", value: "₹1,50,000" },
-                ],
-                total: "₹2,21,250",
-            })),
-        ],
+            ["₹1,06,250", "₹1,50,000", "₹3,06,250"],
+            ["₹75,536", "₹1,50,000", "₹2,25,536"],
+            ["₹75,536", "₹1,50,000", "₹2,25,536"],
+            ["₹75,536", "₹1,50,000", "₹2,25,536"],
+            ["₹75,536", "₹1,50,000", "₹2,25,536"],
+            ["₹75,536", "₹1,50,000", "₹2,25,536"],
+            ["₹75,535", "₹1,50,000", "₹2,25,535"],
+            ["₹75,535", "₹1,50,000", "₹2,25,535"],
+        ].map(([upskilling, tuition, total], i) => ({
+            sem: `Semester ${i + 1}`,
+            rows: [
+                ...(i === 0 ? [{ label: "Seat Blocking Fee", value: "₹50,000" }] : []),
+                { label: "Upskilling Fee", value: upskilling },
+                { label: "Tuition Fee", value: tuition },
+            ],
+            total,
+        })),
         feeData: {
             headers: ["Fees Component", "Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6", "Sem 7", "Sem 8", "Total"],
             rows: [
-                { label: "Seat Block Fee", values: ["50,000", "–", "–", "–", "–", "–", "–", "–", "50,000"] },
-                { label: "Refundable Security Deposit", values: ["30,000", "–", "–", "–", "–", "–", "–", "–", "30,000"] },
-                { label: "Upskilling Fee", values: ["71,250", "71,250", "71,250", "71,250", "71,250", "71,250", "71,250", "71,250", "5,70,000"] },
-                { label: "Sub Total", values: ["1,51,250", "71,250", "71,250", "71,250", "71,250", "71,250", "71,250", "71,250", "6,50,000"], isSubTotal: true },
+                { label: "Seat Blocking Fee", values: ["50,000", "–", "–", "–", "–", "–", "–", "–", "50,000"] },
+                { label: "Upskilling Fee", values: ["1,06,250", "75,536", "75,536", "75,536", "75,536", "75,536", "75,535", "75,535", "6,35,000"] },
                 { label: "Tuition Fee", values: ["1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "1,50,000", "12,00,000"] },
             ],
-            totals: ["3,01,250", "2,21,250", "2,21,250", "2,21,250", "2,21,250", "2,21,250", "2,21,250", "2,21,250", "18,50,000"],
+            totals: ["3,06,250", "2,25,536", "2,25,536", "2,25,536", "2,25,536", "2,25,536", "2,25,535", "2,25,535", "18,85,000"],
         },
         feeNotes: [
             "This fee is for the 2026-27 session, updated fee for the 2027-28 session will be updated soon.",
@@ -443,7 +438,7 @@ export const puneConfig = {
             "Hostel and mess services are available on the ADYPU campus, subject to availability and offered on a first-come, first-served basis.",
             "Additional fees payable directly to the University, over and above the course fee: one-time Application Fee (₹1,500), Registration Fee (₹5,000), Uniform Fee (₹5,000), Sports Activity Fee (₹5,000), and Examination Fee (₹3,000 per semester).",
         ],
-        totalCourseFee: "₹18,50,000",
+        totalCourseFee: "₹18,85,000",
         // Pune uses the new hostelTypes shape (Out of Campus + In Campus)
         hostelFees: {
             hostelTypes: [
