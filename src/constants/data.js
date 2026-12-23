@@ -1051,12 +1051,12 @@ export const admissionScreenData = {
       "Final Offer",
     ],
     secondArray: [
-      "23rd Dec 2026",
+      "16th Jan 2027",
       "2 days from the test",
       "Within 5 days of VSAT Result",
       "Within 12 days of VSAT Result",
     ],
-    deadlineNote: "⏳ Registration closes 22nd Dec 2026, 11:59 PM.",
+    deadlineNote: "⏳ Registration closes 15th Jan 2027, 11:59 PM.",
     closedNote: "Applications for the 2027 intake are now open.",
   },
   admissionProcess: {
